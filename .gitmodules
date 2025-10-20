@@ -1,0 +1,6 @@
+[submodule "Medusa"]
+	path = Medusa
+	url = https://github.com/medusajs/medusa.git
+[submodule "Strapi"]
+	path = Strapi
+	url = https://github.com/strapi/strapi.git
