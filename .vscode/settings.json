@@ -1,0 +1,6 @@
+{
+    "sonarlint.connectedMode.project": {
+        "connectionId": "localSonar",
+        "projectKey": "product_biz-net_AZoA_9gG9s7ZIBD3oNLc"
+    }
+}
