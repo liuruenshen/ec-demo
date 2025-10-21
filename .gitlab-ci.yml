@@ -1,3 +1,9 @@
+variables:
+  # recursive: Fetches all submodules, including nested submodules (submodules of submodules). This is generally the safest choice.
+  # normal: Fetches only the top-level submodules.
+  # none: (Default) Skips fetching submodules.
+  GIT_SUBMODULE_STRATEGY: normal
+
 sonarqube-check:
   image: 
     name: sonarsource/sonar-scanner-cli:latest
