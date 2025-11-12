@@ -5,6 +5,15 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 
 import App from '@/App';
+import { AboutUs } from '@/storefront/pages/AboutUs';
+import { Business } from '@/storefront/pages/Business';
+import { CompareProducts } from '@/storefront/pages/CompareProducts';
+import { Home } from '@/storefront/pages/Home';
+import { Login } from '@/storefront/pages/Login';
+import { Products } from '@/storefront/pages/Products';
+import { Tenders } from '@/storefront/pages/Tender';
+import { WishList } from '@/storefront/pages/WishList';
+import { Main } from './layouts/Main';
 
 const router = createBrowserRouter([
   {
@@ -12,12 +21,50 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       {
-        index: true,
-        element: <div>Home Page</div>,
-      },
-      {
-        path: 'marketing',
-        element: <div>Marketing Page</div>,
+        element: <Main />,
+        children: [
+          {
+            index: true,
+            element: <Home />,
+          },
+          {
+            path: 'storefront',
+            children: [
+              {
+                path: 'home',
+                element: <Home />,
+              },
+              {
+                path: 'compare-products',
+                element: <CompareProducts />,
+              },
+              {
+                path: 'wish-list',
+                element: <WishList />,
+              },
+              {
+                path: 'login',
+                element: <Login />,
+              },
+              {
+                path: 'products',
+                element: <Products />,
+              },
+              {
+                path: 'business',
+                element: <Business />,
+              },
+              {
+                path: 'tenders',
+                element: <Tenders />,
+              },
+              {
+                path: 'about-us',
+                element: <AboutUs />,
+              },
+            ],
+          },
+        ],
       },
     ],
   },
