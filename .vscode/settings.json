@@ -1,6 +1,50 @@
 {
-    "sonarlint.connectedMode.project": {
-        "connectionId": "localSonar",
-        "projectKey": "product_biz-net_AZoA_9gG9s7ZIBD3oNLc"
-    }
+  "eslint.validate": [
+    "json",
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "jsonc"
+  ],
+  "css.validate": true,
+  "stylelint.validate": ["css", "tailwindcss"],
+  "sonarlint.connectedMode.project": {
+    "connectionId": "http-sonar-rd-babybox-ai-9000-",
+    "projectKey": "product_biz-net_AZoA_9gG9s7ZIBD3oNLc"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+  "cSpell.words": ["biznet"],
+  "tailwindCSS.experimental.classRegex": [
+    ["clsx\\(((?:[^()]|\\([^()]*\\))*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
+  ]
 }
