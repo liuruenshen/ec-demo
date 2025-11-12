@@ -1,18 +1,31 @@
 import { Header } from '@/storefront/components/sections/Header';
 import { Menu } from '@/storefront/components/sections/Menu';
-import { Outlet } from 'react-router';
+import { LoginOutletContext } from '@/storefront/types/loginOutletContext';
+import { Outlet, useOutletContext } from 'react-router';
 
 export function Main() {
+  const context = useOutletContext<LoginOutletContext>();
+  const { userId, userName, logout } = context;
+
   return (
-    <div className="m-0 grid h-full w-full grid-cols-1 grid-rows-[min-content_min-content_1fr_min-content] gap-0 p-0">
+    <div className="m-0 grid h-full w-full grid-cols-1 grid-rows-[repeat(3,min-content)_1fr_min-content] gap-0 p-0">
       <header className="bg-gray-200 px-4 py-2 text-black">
-        <Header />
+        <Header userId={userId} userName={userName} logout={logout} />
       </header>
       <nav className="bg-sky-900 px-4 text-white">
         <Menu />
       </nav>
-      <main className="bg-gray-300 p-4 text-black">
-        <Outlet />
+      <div className="relative h-75 w-full [background-image:url('/images/banner.png')] bg-cover bg-center bg-repeat-x">
+        <div className="absolute top-0 bottom-0 left-0 z-1 hidden w-[calc((100dvw-(64rem*(100vmin/64rem)))/2+5dvw)] [backdrop-filter:blur(20px)] [mask:linear-gradient(90deg,black_90%,transparent)] lg:block"></div>
+        <img
+          src="/images/banner.png"
+          className="m-auto h-75 w-256 object-cover"
+          alt="Banner"
+        />
+        <div className="absolute top-0 right-0 bottom-0 z-1 hidden w-[calc((100dvw-(64rem*(100vmin/64rem)))/2+5dvw)] [backdrop-filter:blur(20px)] [mask:linear-gradient(270deg,black_90%,transparent)] lg:block"></div>
+      </div>
+      <main className="bg-white p-4 text-black">
+        <Outlet context={context} />
       </main>
       <footer className="bg-slate-800 p-4 text-white">Footer</footer>
     </div>

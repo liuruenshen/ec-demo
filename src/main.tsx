@@ -13,6 +13,7 @@ import { Login } from '@/storefront/pages/Login';
 import { Products } from '@/storefront/pages/Products';
 import { Tenders } from '@/storefront/pages/Tender';
 import { WishList } from '@/storefront/pages/WishList';
+import Entry from './layouts/Entry';
 import { Main } from './layouts/Main';
 
 const router = createBrowserRouter([
@@ -43,10 +44,6 @@ const router = createBrowserRouter([
                 element: <WishList />,
               },
               {
-                path: 'login',
-                element: <Login />,
-              },
-              {
                 path: 'products',
                 element: <Products />,
               },
@@ -61,6 +58,20 @@ const router = createBrowserRouter([
               {
                 path: 'about-us',
                 element: <AboutUs />,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        element: <Entry />,
+        children: [
+          {
+            path: 'storefront',
+            children: [
+              {
+                element: <Login />,
+                path: 'login',
               },
             ],
           },

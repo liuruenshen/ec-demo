@@ -7,9 +7,12 @@ interface LinkProps {
 
 function LinkBlock({ children, to }: LinkProps) {
   return (
-    <a className="cursor-pointer rounded-md px-2 py-1 hover:underline">
-      <Link to={to}>{children}</Link>
-    </a>
+    <Link
+      className="cursor-pointer rounded-md px-2 py-1 hover:underline"
+      to={to}
+    >
+      {children}
+    </Link>
   );
 }
 

@@ -1,7 +1,12 @@
+import { Login as LoginComponent } from '@/storefront/components/ui/Login';
+import { LoginOutletContext } from '@/storefront/types/loginOutletContext';
+import { useOutletContext } from 'react-router';
+/**
+ * Login page (email-only auth placeholder)
+ * Wraps the Login component in the centered EntryLayout.
+ */
 export function Login() {
-  return (
-    <div className="flex flex-row items-center justify-center gap-4 p-2">
-      Login Page
-    </div>
-  );
+  const { onLoginSuccess } = useOutletContext<LoginOutletContext>();
+
+  return <LoginComponent onLoginSuccess={onLoginSuccess} />;
 }
