@@ -43,7 +43,7 @@
   "editor.quickSuggestions": {
     "strings": "on"
   },
-  "cSpell.words": ["biznet"],
+  "cSpell.words": ["Babybox", "biznet"],
   "tailwindCSS.experimental.classRegex": [
     ["clsx\\(((?:[^()]|\\([^()]*\\))*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
   ]
