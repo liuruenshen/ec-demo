@@ -1,0 +1,48 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/vitest",
+    "tsBuildInfoFile": ".tsconfig.vitest.tsbuildinfo",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "types": [
+      "vitest/globals",
+      "vitest/importMeta",
+      "vite/client",
+      "node",
+      "vitest",
+      "@testing-library/jest-dom"
+    ],
+    "jsx": "react-jsx",
+    "noImplicitAny": false,
+    "strictFunctionTypes": false,
+    "noUnusedLocals": false,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@@/*": ["./__tests__/*"],
+      "@/components/*": ["./src/components/*"],
+      "@/hooks/*": ["./src/hooks/*"],
+      "@/pages/*": ["./src/pages/*"],
+      "@/utils/*": ["./src/utils/*"],
+      "@/lib/*": ["./src/lib/*"],
+      "@/config/*": ["./src/config/*"],
+      "@/assets/*": ["./src/assets/*"],
+      "@/styles/*": ["./src/styles/*"],
+      "@/data/*": ["./src/data/*"],
+      "@/types/*": ["./src/types/*"]
+    }
+  },
+  "include": [
+    "vite.config.ts",
+    "vitest.setup.ts",
+    "vitest.workspace.ts",
+    "__tests__/**/*",
+    "eslint.config.mts",
+    "dev/merge-coverage.ts",
+    "dev/shared/test-util.ts"
+  ],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    }
+  ]
+}

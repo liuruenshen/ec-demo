@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "e2e-results",
+    "types": ["@playwright/test", "node"]
+  },
+  "include": [
+    "e2e/**/*.ts",
+    "e2e/**/*.tsx",
+    "playwright.config.ts",
+    "dev/merge-coverage.ts",
+    "dev/shared/test-util.ts"
+  ],
+  "exclude": ["node_modules", "dist", "__tests__"],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    }
+  ]
+}

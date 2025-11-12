@@ -1,0 +1,9 @@
+{
+  "app": {
+    "title": "Simple Title Demo Website",
+    "description": "This is a simple demo website"
+  },
+  "footer": {
+    "copyright": "© 2024 Simple Title Demo Website. All rights reserved."
+  }
+}

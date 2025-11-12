@@ -1,0 +1,16 @@
+FROM node:22-bookworm AS base
+
+WORKDIR /playwright-tmp
+
+COPY . /playwright-tmp
+
+RUN apt-get update && \
+  apt-get install -y git && \
+  apt-get clean && \
+  npm install --global corepack@latest && \
+  corepack enable && \
+  corepack prepare pnpm --activate && \
+  pnpm install --frozen-lockfile && \
+  npx playwright install --with-deps && \
+  rm -rf ./node_modules
+
