@@ -1,3 +1,4 @@
+import { useProductContext } from '@/storefront/context/product';
 import SearchIcon from '@mui/icons-material/Search';
 import Button from '@mui/material/Button';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -13,6 +14,7 @@ interface HeaderProps {
   userId: string | null;
   userName: string | null;
   logout?: () => void;
+  onSearch?: (keyword: string) => void;
 }
 
 function LinkBlock({ children, to }: LinkProps) {
@@ -27,6 +29,8 @@ function LinkBlock({ children, to }: LinkProps) {
 }
 
 export function Header({ userId, userName, logout }: HeaderProps) {
+  const { setKeyword } = useProductContext();
+
   return (
     <div className="flex flex-row items-center justify-end gap-4 p-2">
       {userId ? (
@@ -52,6 +56,7 @@ export function Header({ userId, userName, logout }: HeaderProps) {
               ),
             },
           }}
+          onChange={(e) => setKeyword(e.target.value)}
         />
       }
       {userId ? (

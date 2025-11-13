@@ -46,6 +46,12 @@ const router = createBrowserRouter([
               {
                 path: 'products',
                 element: <Products />,
+                children: [
+                  {
+                    path: ':category',
+                    element: <Products />,
+                  },
+                ],
               },
               {
                 path: 'business',

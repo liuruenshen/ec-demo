@@ -1,0 +1,615 @@
+[
+  {
+    "name": "Engine Block",
+    "weight": "200 kg",
+    "dimension": "60x50x40 cm",
+    "supplierName": "EngineWorks Inc.",
+    "manufacturingDate": "2023-01-15",
+    "shippingMethods": ["Air", "Sea", "Road"],
+    "url": "/images/engine-block.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Transmission",
+    "weight": "80 kg",
+    "dimension": "50x30x25 cm",
+    "supplierName": "TransGear Ltd.",
+    "manufacturingDate": "2023-02-20",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/transmission.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Fuel Tank",
+    "weight": "30 kg",
+    "dimension": "100x60x20 cm",
+    "supplierName": "FuelTech Corp.",
+    "manufacturingDate": "2023-03-05",
+    "shippingMethods": ["Sea", "Road"],
+    "url": "/images/fuel-tank.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Exhaust System",
+    "weight": "25 kg",
+    "dimension": "150x15x15 cm",
+    "supplierName": "ExhaustPro LLC",
+    "manufacturingDate": "2023-04-10",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/exhaust-system.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Radiator",
+    "weight": "10 kg",
+    "dimension": "70x40x10 cm",
+    "supplierName": "CoolTech Industries",
+    "manufacturingDate": "2023-01-22",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/radiator.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Alternator",
+    "weight": "5 kg",
+    "dimension": "25x25x15 cm",
+    "supplierName": "PowerGen Solutions",
+    "manufacturingDate": "2023-02-01",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/alternator.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Starter Motor",
+    "weight": "7 kg",
+    "dimension": "30x20x20 cm",
+    "supplierName": "StartRight Co.",
+    "manufacturingDate": "2023-03-15",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/starter-motor.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Braking System",
+    "weight": "25 kg",
+    "dimension": "50x50x30 cm",
+    "supplierName": "BrakeSafe Ltd.",
+    "manufacturingDate": "2023-04-20",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/braking-system.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Suspension System",
+    "weight": "30 kg",
+    "dimension": "100x30x20 cm",
+    "supplierName": "Suspension Innovations",
+    "manufacturingDate": "2023-01-30",
+    "shippingMethods": ["Air", "Sea"],
+    "url": "/images/suspension-system.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Wheel Assembly",
+    "weight": "20 kg",
+    "dimension": "70x70x20 cm",
+    "supplierName": "WheelWorks LLC",
+    "manufacturingDate": "2023-02-28",
+    "shippingMethods": ["Road"],
+    "url": "/images/wheel-assembly.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Tire",
+    "weight": "10 kg",
+    "dimension": "60x60x60 cm",
+    "supplierName": "TireTech Corp.",
+    "manufacturingDate": "2023-03-10",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/tire.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Dashboard",
+    "weight": "15 kg",
+    "dimension": "100x50x5 cm",
+    "supplierName": "DashDesign Inc.",
+    "manufacturingDate": "2023-04-15",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/dashboard.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Seat Assembly",
+    "weight": "25 kg",
+    "dimension": "80x60x50 cm",
+    "supplierName": "ComfortSeats Ltd.",
+    "manufacturingDate": "2023-01-05",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/seat-assembly.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Windshield",
+    "weight": "15 kg",
+    "dimension": "150x100x1 cm",
+    "supplierName": "ClearView Glass",
+    "manufacturingDate": "2023-02-10",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/windshield.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Body Panels",
+    "weight": "60 kg",
+    "dimension": "200x150x5 cm",
+    "supplierName": "PanelWorks LLC",
+    "manufacturingDate": "2023-03-01",
+    "shippingMethods": ["Sea", "Road"],
+    "url": "/images/body-panels.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Headlights",
+    "weight": "5 kg",
+    "dimension": "25x15x10 cm",
+    "supplierName": "LightBright Inc.",
+    "manufacturingDate": "2023-04-05",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/headlights.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Taillights",
+    "weight": "4 kg",
+    "dimension": "20x10x10 cm",
+    "supplierName": "LightBright Inc.",
+    "manufacturingDate": "2023-04-06",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/taillights.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Fuel Pump",
+    "weight": "3 kg",
+    "dimension": "15x10x10 cm",
+    "supplierName": "PumpTech Solutions",
+    "manufacturingDate": "2023-01-10",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/fuel-pump.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Air Filter",
+    "weight": "1 kg",
+    "dimension": "30x20x10 cm",
+    "supplierName": "FilterPro Inc.",
+    "manufacturingDate": "2023-02-15",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/air-filter.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Oil Filter",
+    "weight": "0.5 kg",
+    "dimension": "15x10x10 cm",
+    "supplierName": "FilterPro Inc.",
+    "manufacturingDate": "2023-01-25",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/oil-filter.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Battery",
+    "weight": "15 kg",
+    "dimension": "30x20x20 cm",
+    "supplierName": "PowerCell Ltd.",
+    "manufacturingDate": "2023-03-20",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/battery.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Wiring Harness",
+    "weight": "5 kg",
+    "dimension": "100x10x10 cm",
+    "supplierName": "WireConnect Inc.",
+    "manufacturingDate": "2023-04-01",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/wiring-harness.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Cooling Fan",
+    "weight": "2 kg",
+    "dimension": "30x30x10 cm",
+    "supplierName": "CoolFan Corp.",
+    "manufacturingDate": "2023-01-18",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/cooling-fan.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Power Steering Pump",
+    "weight": "8 kg",
+    "dimension": "25x20x20 cm",
+    "supplierName": "Steering Solutions",
+    "manufacturingDate": "2023-02-25",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/power-steering-pump.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Clutch Assembly",
+    "weight": "10 kg",
+    "dimension": "30x30x15 cm",
+    "supplierName": "ClutchMasters Inc.",
+    "manufacturingDate": "2023-03-12",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/clutch-assembly.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Driveshaft",
+    "weight": "20 kg",
+    "dimension": "150x10x10 cm",
+    "supplierName": "DriveLine Ltd.",
+    "manufacturingDate": "2023-04-14",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/driveshaft.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Oil Cooler",
+    "weight": "4 kg",
+    "dimension": "30x20x10 cm",
+    "supplierName": "CoolTech Industries",
+    "manufacturingDate": "2023-01-28",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/oil-cooler.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Brake Pads",
+    "weight": "2 kg",
+    "dimension": "30x20x5 cm",
+    "supplierName": "BrakeSafe Ltd.",
+    "manufacturingDate": "2023-02-22",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/brake-pads.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Wheel Hub",
+    "weight": "6 kg",
+    "dimension": "20x20x10 cm",
+    "supplierName": "HubWorks LLC",
+    "manufacturingDate": "2023-03-25",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/wheel-hub.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Shock Absorber",
+    "weight": "8 kg",
+    "dimension": "50x10x10 cm",
+    "supplierName": "ShockTech Corp.",
+    "manufacturingDate": "2023-04-03",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/shock-absorber.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Fuel Injector",
+    "weight": "0.5 kg",
+    "dimension": "10x5x5 cm",
+    "supplierName": "FuelTech Corp.",
+    "manufacturingDate": "2023-02-18",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/fuel-injector.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Throttle Body",
+    "weight": "2 kg",
+    "dimension": "20x15x10 cm",
+    "supplierName": "ThrottleWorks Inc.",
+    "manufacturingDate": "2023-03-30",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/throttle-body.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Catalytic Converter",
+    "weight": "5 kg",
+    "dimension": "30x20x20 cm",
+    "supplierName": "Emission Control Ltd.",
+    "manufacturingDate": "2023-01-12",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/catalytic-converter.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Oxygen Sensor",
+    "weight": "0.2 kg",
+    "dimension": "10x5x5 cm",
+    "supplierName": "SensorTech Inc.",
+    "manufacturingDate": "2023-03-05",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/oxygen-sensor.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Timing Belt",
+    "weight": "1 kg",
+    "dimension": "100x5x1 cm",
+    "supplierName": "BeltMasters LLC",
+    "manufacturingDate": "2023-02-05",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/timing-belt.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Piston",
+    "weight": "2 kg",
+    "dimension": "10x10x10 cm",
+    "supplierName": "PistonWorks Inc.",
+    "manufacturingDate": "2023-01-30",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/piston.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Cylinder Head",
+    "weight": "30 kg",
+    "dimension": "60x40x20 cm",
+    "supplierName": "HeadMasters Ltd.",
+    "manufacturingDate": "2023-03-15",
+    "shippingMethods": ["Air", "Road"],
+    "url": "/images/cylinder-head.png",
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Camshaft",
+    "weight": "5 kg",
+    "dimension": "50x10x10 cm",
+    "supplierName": "CamTech Corp.",
+    "manufacturingDate": "2023-04-12",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Crankshaft",
+    "weight": "25 kg",
+    "dimension": "70x15x15 cm",
+    "supplierName": "CrankWorks LLC",
+    "manufacturingDate": "2023-02-20",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Spark Plug",
+    "weight": "0.1 kg",
+    "dimension": "10x2x2 cm",
+    "supplierName": "SparkTech Inc.",
+    "manufacturingDate": "2023-03-18",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Ignition Coil",
+    "weight": "1 kg",
+    "dimension": "15x10x10 cm",
+    "supplierName": "IgnitionWorks Ltd.",
+    "manufacturingDate": "2023-01-17",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Fuel Rail",
+    "weight": "2 kg",
+    "dimension": "30x5x5 cm",
+    "supplierName": "FuelTech Corp.",
+    "manufacturingDate": "2023-02-28",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Body Chassis",
+    "weight": "150 kg",
+    "dimension": "300x150x50 cm",
+    "supplierName": "ChassisWorks Inc.",
+    "manufacturingDate": "2023-03-25",
+    "shippingMethods": ["Sea", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Fenders",
+    "weight": "20 kg",
+    "dimension": "100x30x5 cm",
+    "supplierName": "PanelWorks LLC",
+    "manufacturingDate": "2023-01-20",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Bumpers",
+    "weight": "30 kg",
+    "dimension": "200x50x10 cm",
+    "supplierName": "BumperTech Corp.",
+    "manufacturingDate": "2023-02-12",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Side Mirrors",
+    "weight": "1 kg",
+    "dimension": "20x10x10 cm",
+    "supplierName": "MirrorTech Inc.",
+    "manufacturingDate": "2023-03-08",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Sunroof",
+    "weight": "5 kg",
+    "dimension": "100x70x5 cm",
+    "supplierName": "Sunroof Innovations",
+    "manufacturingDate": "2023-01-09",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Door Panels",
+    "weight": "10 kg",
+    "dimension": "100x50x5 cm",
+    "supplierName": "PanelWorks LLC",
+    "manufacturingDate": "2023-03-20",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Window Regulators",
+    "weight": "3 kg",
+    "dimension": "30x20x10 cm",
+    "supplierName": "RegulatorTech Ltd.",
+    "manufacturingDate": "2023-02-11",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "AC Compressor",
+    "weight": "8 kg",
+    "dimension": "25x25x25 cm",
+    "supplierName": "ClimateControl LLC",
+    "manufacturingDate": "2023-01-27",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Condensor",
+    "weight": "5 kg",
+    "dimension": "50x30x10 cm",
+    "supplierName": "ClimateControl LLC",
+    "manufacturingDate": "2023-03-02",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Evaporator",
+    "weight": "4 kg",
+    "dimension": "40x30x10 cm",
+    "supplierName": "ClimateControl LLC",
+    "manufacturingDate": "2023-02-22",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Hoses and Belts",
+    "weight": "2 kg",
+    "dimension": "100x5x5 cm",
+    "supplierName": "HoseWorks Inc.",
+    "manufacturingDate": "2023-01-14",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Windshield Wipers",
+    "weight": "1 kg",
+    "dimension": "70x5x2 cm",
+    "supplierName": "WiperTech Ltd.",
+    "manufacturingDate": "2023-04-07",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Fuses",
+    "weight": "0.1 kg",
+    "dimension": "5x5x2 cm",
+    "supplierName": "FuseWorks Inc.",
+    "manufacturingDate": "2023-03-17",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Relays",
+    "weight": "0.2 kg",
+    "dimension": "5x5x3 cm",
+    "supplierName": "RelayTech Ltd.",
+    "manufacturingDate": "2023-01-19",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "LED Lighting",
+    "weight": "0.5 kg",
+    "dimension": "10x10x5 cm",
+    "supplierName": "LightBright Inc.",
+    "manufacturingDate": "2023-02-20",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Carpet",
+    "weight": "5 kg",
+    "dimension": "100x50x2 cm",
+    "supplierName": "CarpetTech Ltd.",
+    "manufacturingDate": "2023-04-08",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Insulation",
+    "weight": "3 kg",
+    "dimension": "100x50x5 cm",
+    "supplierName": "InsulationWorks Inc.",
+    "manufacturingDate": "2023-03-11",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Sound Deadening Material",
+    "weight": "4 kg",
+    "dimension": "100x50x5 cm",
+    "supplierName": "SoundTech Corp.",
+    "manufacturingDate": "2023-01-26",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Child Safety Seat",
+    "weight": "8 kg",
+    "dimension": "60x40x30 cm",
+    "supplierName": "SafeSeats Ltd.",
+    "manufacturingDate": "2023-02-19",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Towing Hitch",
+    "weight": "12 kg",
+    "dimension": "50x20x20 cm",
+    "supplierName": "TowTech Inc.",
+    "manufacturingDate": "2023-04-09",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Jack",
+    "weight": "5 kg",
+    "dimension": "40x10x10 cm",
+    "supplierName": "LiftTech Ltd.",
+    "manufacturingDate": "2023-01-21",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  },
+  {
+    "name": "Spare Tire",
+    "weight": "10 kg",
+    "dimension": "60x60x15 cm",
+    "supplierName": "TireTech Corp.",
+    "manufacturingDate": "2023-02-15",
+    "shippingMethods": ["Air", "Road"],
+    "category": "Vehicle Manufacturing"
+  }
+]

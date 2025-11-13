@@ -1,7 +1,14 @@
+import { useMatch } from 'react-router';
+import { ProductsGrid } from '../components/ui/ProductGrid';
+import { ProductMenu } from '../components/ui/ProductMenu';
+
 export function Products() {
+  const p = useMatch('/storefront/products/:category');
+
   return (
-    <div className="flex flex-row items-center justify-center gap-4 p-2">
-      Products Page
+    <div className="mt-4 grid h-full w-full grid-cols-[20%_1fr] items-start justify-items-center gap-6 lg:grid-cols-[15%_1fr]">
+      <ProductMenu category={p?.params.category} />
+      <ProductsGrid category={p?.params.category} />
     </div>
   );
 }
