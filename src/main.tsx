@@ -10,6 +10,7 @@ import { Business } from '@/storefront/pages/Business';
 import { CompareProducts } from '@/storefront/pages/CompareProducts';
 import { Home } from '@/storefront/pages/Home';
 import { Login } from '@/storefront/pages/Login';
+import { ProductDetail } from '@/storefront/pages/ProductDetail';
 import { Products } from '@/storefront/pages/Products';
 import { Tenders } from '@/storefront/pages/Tender';
 import { WishList } from '@/storefront/pages/WishList';
@@ -50,6 +51,15 @@ const router = createBrowserRouter([
                   {
                     path: ':category',
                     element: <Products />,
+                  },
+                ],
+              },
+              {
+                path: 'product-detail',
+                children: [
+                  {
+                    path: ':productId',
+                    element: <ProductDetail />,
                   },
                 ],
               },

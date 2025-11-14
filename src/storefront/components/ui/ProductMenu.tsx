@@ -18,7 +18,7 @@ export function ProductMenu({ category: selectedCategory }: ProductMenuProps) {
   return (
     <Paper
       elevation={0}
-      className="flex w-full flex-col items-center justify-center gap-1 rounded-md border border-gray-300 p-2"
+      className="sticky top-34 flex w-full flex-col items-center justify-center gap-1 rounded-md border border-gray-300 p-2"
     >
       <h2 className="w-full border-b border-amber-300 py-3 text-center text-base">
         產品類別
