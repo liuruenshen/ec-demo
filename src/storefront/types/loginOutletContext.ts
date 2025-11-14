@@ -1,5 +1,9 @@
 export interface LoginProps {
-  onLoginSuccess?: (userId: string, userName: string) => void; // optional callback on successful login
+  onLoginSuccess?: (
+    userId: string,
+    userName: string,
+    organizationUUID: string,
+  ) => void; // optional callback on successful login
 }
 
 export interface LoginOutletContext extends LoginProps {
@@ -7,4 +11,5 @@ export interface LoginOutletContext extends LoginProps {
   userId: string | null;
   userName: string | null;
   logout(this: void): void;
+  organizationUUID: string | null;
 }

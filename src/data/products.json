@@ -16,7 +16,8 @@
     },
     "priceRanges": [2500, 5000],
     "currency": "USD",
-    "productUUID": "123e4567-e89b-12d3-a456-426614174000"
+    "productUUID": "123e4567-e89b-12d3-a456-426614174000",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174001",
@@ -35,7 +36,8 @@
       "mountingPosition": "Front"
     },
     "priceRanges": [2000, 4000],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174998"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174002",
@@ -53,7 +55,8 @@
       "shape": "Rectangular"
     },
     "priceRanges": [150, 400],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174997"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174003",
@@ -71,7 +74,8 @@
       "soundLevel": "Moderate"
     },
     "priceRanges": [500, 1200],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174996"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174004",
@@ -89,7 +93,8 @@
       "finsPerInch": 14
     },
     "priceRanges": [150, 350],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174995"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174005",
@@ -107,7 +112,8 @@
       "voltage": "12 V"
     },
     "priceRanges": [100, 300],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174994"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174006",
@@ -125,7 +131,8 @@
       "torque": "200 Nm"
     },
     "priceRanges": [150, 400],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174994"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174007",
@@ -143,7 +150,8 @@
       "material": "Carbon Composite"
     },
     "priceRanges": [400, 900],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174993"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174008",
@@ -161,7 +169,8 @@
       "springType": "Coil"
     },
     "priceRanges": [600, 1200],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174992"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174009",
@@ -179,7 +188,8 @@
       "diameter": "16 inches"
     },
     "priceRanges": [200, 500],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174993"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174010",
@@ -197,7 +207,8 @@
       "aspectRatio": "55"
     },
     "priceRanges": [80, 200],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174998"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174011",
@@ -214,7 +225,8 @@
       "features": ["Touchscreen", "Navigation", "Bluetooth"]
     },
     "priceRanges": [300, 700],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174994"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174012",
@@ -232,7 +244,8 @@
       "capacity": 1
     },
     "priceRanges": [400, 900],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174994"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174013",
@@ -250,7 +263,8 @@
       "UVProtection": true
     },
     "priceRanges": [200, 500],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174993"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174014",
@@ -268,7 +282,8 @@
       "designType": "Aerodynamic"
     },
     "priceRanges": [300, 800],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174994"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174015",
@@ -286,7 +301,8 @@
       "colorTemperature": "6000K"
     },
     "priceRanges": [100, 250],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174994"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174016",
@@ -304,7 +320,8 @@
       "colorTemperature": "6000K"
     },
     "priceRanges": [80, 200],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174994"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174017",
@@ -322,7 +339,8 @@
       "voltage": "12 V"
     },
     "priceRanges": [100, 250],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174995"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174018",
@@ -340,7 +358,8 @@
       "dimensions": "30x20x10 cm"
     },
     "priceRanges": [20, 50],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174996"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174019",
@@ -358,7 +377,8 @@
       "compatibleWith": ["Synthetic Oil", "Conventional Oil"]
     },
     "priceRanges": [10, 30],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174996"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174020",
@@ -376,7 +396,8 @@
       "voltage": "12 V"
     },
     "priceRanges": [100, 250],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174997"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174021",
@@ -394,7 +415,8 @@
       "connectorType": "Multipin"
     },
     "priceRanges": [50, 150],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174997"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174022",
@@ -412,7 +434,8 @@
       "voltage": "12 V"
     },
     "priceRanges": [30, 80],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174994"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174023",
@@ -430,7 +453,8 @@
       "compatibleFluid": "ATF"
     },
     "priceRanges": [150, 400],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174995"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174024",
@@ -448,7 +472,8 @@
       "diameter": "240 mm"
     },
     "priceRanges": [200, 500],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174995"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174025",
@@ -466,7 +491,8 @@
       "diameter": "5 cm"
     },
     "priceRanges": [300, 700],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174996"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174026",
@@ -484,7 +510,8 @@
       "dimensions": "30x20x10 cm"
     },
     "priceRanges": [100, 250],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174997"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174027",
@@ -502,7 +529,8 @@
       "compatibleVehicles": ["Sedan", "SUV"]
     },
     "priceRanges": [50, 120],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174998"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174028",
@@ -520,7 +548,8 @@
       "compatibleWith": ["16 inch", "17 inch"]
     },
     "priceRanges": [100, 300],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174998"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174029",
@@ -538,7 +567,8 @@
       "compatibleVehicles": ["Sedan", "SUV"]
     },
     "priceRanges": [100, 250],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174030",
@@ -556,7 +586,8 @@
       "voltage": "12 V"
     },
     "priceRanges": [50, 150],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174997"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174031",
@@ -574,7 +605,8 @@
       "compatibleVehicles": ["Sedan", "SUV"]
     },
     "priceRanges": [100, 300],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174997"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174032",
@@ -592,7 +624,8 @@
       "compliance": "EPA"
     },
     "priceRanges": [200, 600],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174998"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174033",
@@ -610,7 +643,8 @@
       "responseTime": "200 ms"
     },
     "priceRanges": [50, 120],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174034",
@@ -628,7 +662,8 @@
       "compatibleEngines": ["V6", "V8"]
     },
     "priceRanges": [20, 50],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174998"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174035",
@@ -646,7 +681,8 @@
       "compressionHeight": "30 mm"
     },
     "priceRanges": [50, 150],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174997"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174036",
@@ -664,7 +700,8 @@
       "designType": "DOHC"
     },
     "priceRanges": [800, 2000],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174997"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174037",
@@ -682,7 +719,8 @@
       "duration": "280 degrees"
     },
     "priceRanges": [200, 600],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174038",
@@ -700,7 +738,8 @@
       "engineType": "V6"
     },
     "priceRanges": [500, 1200],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174998"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174039",
@@ -718,7 +757,8 @@
       "gap": "0.7 mm"
     },
     "priceRanges": [5, 15],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174040",
@@ -736,7 +776,8 @@
       "compatibleEngines": ["V6", "V8"]
     },
     "priceRanges": [50, 120],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174997"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174041",
@@ -754,7 +795,8 @@
       "pressureRating": "3 Bar"
     },
     "priceRanges": [80, 200],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174998"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174042",
@@ -772,7 +814,8 @@
       "compatibility": "Sedan"
     },
     "priceRanges": [2000, 5000],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174043",
@@ -790,7 +833,8 @@
       "designType": "Aerodynamic"
     },
     "priceRanges": [100, 300],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174044",
@@ -808,7 +852,8 @@
       "impactResistance": "High"
     },
     "priceRanges": [200, 500],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174045",
@@ -826,7 +871,8 @@
       "glassType": "Convex"
     },
     "priceRanges": [50, 150],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174997"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174046",
@@ -844,7 +890,8 @@
       "operation": "Electric"
     },
     "priceRanges": [300, 800],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174047",
@@ -862,7 +909,8 @@
       "color": "Black"
     },
     "priceRanges": [100, 250],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174048",
@@ -880,7 +928,8 @@
       "windowType": "Front"
     },
     "priceRanges": [50, 150],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174049",
@@ -898,7 +947,8 @@
       "voltage": "12 V"
     },
     "priceRanges": [300, 800],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174050",
@@ -916,7 +966,8 @@
       "dimensions": "50x30x10 cm"
     },
     "priceRanges": [100, 300],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174051",
@@ -934,7 +985,8 @@
       "dimensions": "40x30x10 cm"
     },
     "priceRanges": [100, 250],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174052",
@@ -952,7 +1004,8 @@
       "compatibleSystems": ["Cooling", "Heating"]
     },
     "priceRanges": [20, 60],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174053",
@@ -970,7 +1023,8 @@
       "material": "Rubber"
     },
     "priceRanges": [15, 40],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174053",
@@ -988,7 +1042,8 @@
       "dimensions": "5x5x2 cm"
     },
     "priceRanges": [1, 5],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174054",
@@ -1006,7 +1061,8 @@
       "amperage": "30 A"
     },
     "priceRanges": [5, 15],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174998"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174055",
@@ -1024,7 +1080,8 @@
       "colorTemperature": "6000K"
     },
     "priceRanges": [20, 50],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174997"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174046",
@@ -1042,7 +1099,8 @@
       "color": "Black"
     },
     "priceRanges": [50, 150],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174047",
@@ -1060,7 +1118,8 @@
       "RValue": "R-15"
     },
     "priceRanges": [50, 120],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174998"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174048",
@@ -1078,7 +1137,8 @@
       "coverageArea": "5 sq. ft."
     },
     "priceRanges": [30, 80],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174049",
@@ -1096,7 +1156,8 @@
       "features": ["5-Point Harness", "Side Impact Protection"]
     },
     "priceRanges": [150, 300],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174050",
@@ -1114,7 +1175,8 @@
       "compatibleVehicles": ["SUV", "Truck"]
     },
     "priceRanges": [100, 250],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174998"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174051",
@@ -1132,7 +1194,8 @@
       "heightRange": "15-40 cm"
     },
     "priceRanges": [50, 150],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
     "productUUID": "123e4567-e89b-12d3-a456-426614174052",
@@ -1150,6 +1213,7 @@
       "treadDepth": "8 mm"
     },
     "priceRanges": [80, 200],
-    "currency": "USD"
+    "currency": "USD",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174997"
   }
 ]

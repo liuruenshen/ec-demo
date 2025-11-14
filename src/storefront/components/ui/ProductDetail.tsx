@@ -1,6 +1,8 @@
 import Products from '@/data/products.json';
+import { LoginOutletContext } from '@/storefront/types/loginOutletContext';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
+import { useNavigate, useOutletContext } from 'react-router';
 import { ProductsGrid } from './ProductGrid';
 
 const ShippingMethods = {
@@ -14,7 +16,11 @@ interface ProductDetailProps {
 }
 
 export function ProductDetail({ productId }: ProductDetailProps) {
+  const navigate = useNavigate();
+  const loginContext = useOutletContext<LoginOutletContext>();
   const product = Products.find((item) => item.productUUID === productId);
+
+  const isLoginIn = !!loginContext.userId && !!loginContext.organizationUUID;
 
   if (!product) {
     return (
@@ -22,6 +28,22 @@ export function ProductDetail({ productId }: ProductDetailProps) {
         產品不存在
       </div>
     );
+  }
+
+  async function requestForQuotation() {
+    if (!isLoginIn) {
+      if (productId) {
+        await navigate(
+          `/storefront/login?redirect=/storefront/product-detail/${productId}/quotation`,
+        );
+        return;
+      }
+
+      await navigate('/storefront/login');
+      return;
+    }
+
+    void navigate(`/storefront/product-detail/${productId}/quotation`);
   }
 
   return (
@@ -38,7 +60,11 @@ export function ProductDetail({ productId }: ProductDetailProps) {
         <Paper className="flex-1">
           <img className="min-w-70" src={product.url} alt={product.name} />
         </Paper>
-        <Button variant="contained" className="w-full">
+        <Button
+          variant="contained"
+          className="w-full"
+          onClick={() => void requestForQuotation()}
+        >
           一鍵採購
         </Button>
       </div>
@@ -88,12 +114,12 @@ export function ProductDetail({ productId }: ProductDetailProps) {
           <div className="grid w-full grid-cols-[auto_1fr] gap-4">
             {Object.entries(product.characteristics).map(([key, value]) => {
               return (
-                <>
+                <div key={key}>
                   <div className="rounded-md bg-slate-50 p-3">{key}</div>
                   <div className="rounded-md bg-slate-50 p-3">
                     {Array.isArray(value) ? value.join(',') : value}
                   </div>
-                </>
+                </div>
               );
             })}
           </div>

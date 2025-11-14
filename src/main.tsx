@@ -5,6 +5,8 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 
 import App from '@/App';
+import Entry from '@/layouts/Entry';
+import { Main } from '@/layouts/Main';
 import { AboutUs } from '@/storefront/pages/AboutUs';
 import { Business } from '@/storefront/pages/Business';
 import { CompareProducts } from '@/storefront/pages/CompareProducts';
@@ -12,10 +14,9 @@ import { Home } from '@/storefront/pages/Home';
 import { Login } from '@/storefront/pages/Login';
 import { ProductDetail } from '@/storefront/pages/ProductDetail';
 import { Products } from '@/storefront/pages/Products';
+import { RequestForQuotation } from '@/storefront/pages/RequestForQuotation';
 import { Tenders } from '@/storefront/pages/Tender';
 import { WishList } from '@/storefront/pages/WishList';
-import Entry from './layouts/Entry';
-import { Main } from './layouts/Main';
 
 const router = createBrowserRouter([
   {
@@ -60,6 +61,12 @@ const router = createBrowserRouter([
                   {
                     path: ':productId',
                     element: <ProductDetail />,
+                    children: [
+                      {
+                        path: 'quotation',
+                        element: <RequestForQuotation />,
+                      },
+                    ],
                   },
                 ],
               },
