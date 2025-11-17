@@ -17,17 +17,21 @@ export function RequestForQuotation() {
 
   return (
     <Dialog
+      ref={() => {
+        document.body.style.overflow = 'auto';
+      }}
+      hideBackdrop={true}
       maxWidth="lg"
       open={context.open}
       classes={{
         container: 'justify-start',
-        root: '[&>.MuiBackdrop-root]:bg-black/10',
+        root: 'top-0 right-1/2 bottom-0 left-0',
       }}
     >
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          context.submitHandler({
+          void context.submitHandler({
             quantity,
             quotationDetail,
             contactInfo,
@@ -36,7 +40,7 @@ export function RequestForQuotation() {
         }}
       >
         <DialogTitle className="p-4 text-center">詢價單</DialogTitle>
-        <DialogContent className="grid w-100 grid-cols-1 items-center gap-2">
+        <DialogContent className="grid w-100 grid-cols-1 items-center gap-2 xxl:w-200">
           <div className="text-lg font-semibold">產品數量</div>
           <div className="pb-4 font-semibold">
             <TextField
@@ -77,7 +81,10 @@ export function RequestForQuotation() {
           </div>
         </DialogContent>
         <DialogActions className="p-4">
-          <Button variant="outlined" onClick={context.cancelHandler}>
+          <Button
+            variant="outlined"
+            onClick={() => void context.cancelHandler()}
+          >
             取消
           </Button>
           <Button type="submit" variant="contained">

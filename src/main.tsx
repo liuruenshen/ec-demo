@@ -17,6 +17,9 @@ import { Products } from '@/storefront/pages/Products';
 import { RequestForQuotation } from '@/storefront/pages/RequestForQuotation';
 import { Tenders } from '@/storefront/pages/Tender';
 import { WishList } from '@/storefront/pages/WishList';
+import { QuotationAdapter } from './storefront/components/ui/QuotationAdapter';
+import { AccessControl } from './storefront/components/widgets/AccessControl';
+import { QuotationList } from './storefront/pages/QuotationList';
 
 const router = createBrowserRouter([
   {
@@ -64,7 +67,11 @@ const router = createBrowserRouter([
                     children: [
                       {
                         path: 'quotation',
-                        element: <RequestForQuotation />,
+                        element: (
+                          <AccessControl>
+                            <RequestForQuotation />
+                          </AccessControl>
+                        ),
                       },
                     ],
                   },
@@ -81,6 +88,25 @@ const router = createBrowserRouter([
               {
                 path: 'about-us',
                 element: <AboutUs />,
+              },
+              {
+                path: 'quotation-list',
+                element: (
+                  <AccessControl>
+                    <QuotationList />
+                  </AccessControl>
+                ),
+                children: [
+                  {
+                    path: 'show-product',
+                    children: [
+                      {
+                        path: ':quotationId',
+                        element: <QuotationAdapter />,
+                      },
+                    ],
+                  },
+                ],
               },
             ],
           },

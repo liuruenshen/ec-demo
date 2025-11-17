@@ -10,6 +10,7 @@ const MOCKED_LOGIN_INFO = {
   email: 'admin@babybox.com.tw',
   pass: '1qaz2wsx3edc',
   userName: 'Babybox Admin',
+  organizationUUID: 'org-1234',
 };
 
 async function sleep(ms: number) {
@@ -36,7 +37,11 @@ export function Login({ onLoginSuccess }: LoginProps) {
         email === MOCKED_LOGIN_INFO.email &&
         password === MOCKED_LOGIN_INFO.pass
       ) {
-        onLoginSuccess?.(MOCKED_LOGIN_INFO.email, MOCKED_LOGIN_INFO.userName);
+        onLoginSuccess?.(
+          MOCKED_LOGIN_INFO.email,
+          MOCKED_LOGIN_INFO.userName,
+          MOCKED_LOGIN_INFO.organizationUUID,
+        );
       } else {
         setIsError(true);
       }

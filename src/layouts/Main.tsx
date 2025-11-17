@@ -13,7 +13,11 @@ export function Main() {
       <main className="relative m-0 grid w-full grid-cols-1 grid-rows-[repeat(2,min-content)_1fr_min-content] gap-0 p-0">
         <div className="sticky top-0 z-1000">
           <header className="bg-gray-200 px-4 py-2 text-black">
-            <Header userId={userId} userName={userName} logout={logout} />
+            <Header
+              userId={userId}
+              userName={userName}
+              logout={() => void logout()}
+            />
           </header>
           <nav className="bg-sky-900 px-4 text-white">
             <Menu />

@@ -1,7 +1,8 @@
 import { TailwindWrapper } from '@/frameworkBinding';
 import '@/i18n';
 import '@/styles/main.css';
-import { useEffect, useState } from 'react';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { useEffect, useMemo, useState } from 'react';
 import { Outlet, useNavigate, useSearchParams } from 'react-router';
 import { LoginOutletContext } from './storefront/types/loginOutletContext';
 
@@ -20,7 +21,7 @@ const App = () => {
 
   const navigate = useNavigate();
 
-  function logout() {
+  async function logout() {
     setLoginToken(null);
     setUserId(null);
     setUserName(null);
@@ -30,7 +31,7 @@ const App = () => {
     document.cookie = `userId=; path=/; max-age=0; SameSite=Lax`;
     document.cookie = `userName=; path=/; max-age=0; SameSite=Lax`;
     document.cookie = `organizationUUID=; path=/; max-age=0; SameSite=Lax`;
-    void navigate('/storefront/home');
+    await navigate('/storefront/home');
   }
 
   const context: LoginOutletContext = {
@@ -114,9 +115,13 @@ const App = () => {
     }
   }, [redirectUrl, loginToken, navigate]);
 
+  const muiTheme = useMemo(() => createTheme(), []);
+
   return (
     <TailwindWrapper>
-      <Outlet context={context} />
+      <ThemeProvider theme={muiTheme}>
+        <Outlet context={context} />
+      </ThemeProvider>
     </TailwindWrapper>
   );
 };

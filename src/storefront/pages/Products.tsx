@@ -1,6 +1,6 @@
 import { useMatch } from 'react-router';
-import { ProductsGrid } from '../components/ui/ProductGrid';
 import { ProductMenu } from '../components/ui/ProductMenu';
+import { ProductsGrid } from '../components/widgets/ProductGrid';
 
 export function Products() {
   const p = useMatch('/storefront/products/:category');

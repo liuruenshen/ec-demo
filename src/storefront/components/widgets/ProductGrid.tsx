@@ -1,5 +1,5 @@
-import Products from '@/data/products.json';
 import { useProductContext } from '@/storefront/context/product';
+import { filterProducts } from '@/storefront/model/products';
 import Paper from '@mui/material/Paper';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router';
@@ -37,7 +37,7 @@ function ProductCard({
       className="flex h-full flex-col items-start gap-2 p-1 hover:cursor-pointer hover:outline-2 hover:outline-amber-200"
     >
       <img
-        className="m-auto max-h-75 w-full max-w-75"
+        className="m-auto max-h-75 w-full max-w-75 min-w-40"
         src={imgUrl}
         onError={onError}
       ></img>
@@ -60,12 +60,7 @@ export function ProductsGrid({ category }: ProductsGridProps) {
   const { keyword, sortBy, sortOrder } = useProductContext();
 
   const filteredProducts = useMemo(() => {
-    return Products.filter(
-      (item) =>
-        !!item.url &&
-        (!category || item.category === category) &&
-        (!keyword || item.name.toLocaleLowerCase().includes(keyword)),
-    );
+    return filterProducts(keyword || '', category || '');
   }, [category, keyword]);
 
   const sortedProducts = useMemo(() => {

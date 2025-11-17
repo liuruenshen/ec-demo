@@ -10,6 +10,6 @@ export interface LoginOutletContext extends LoginProps {
   loginToken: number | null;
   userId: string | null;
   userName: string | null;
-  logout(this: void): void;
+  logout(this: void): Promise<void>;
   organizationUUID: string | null;
 }
