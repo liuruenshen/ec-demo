@@ -1,6 +1,7 @@
 export interface QuotationMessage {
   content: string;
   source: 'buyer' | 'supplier';
+  date: string;
 }
 
 export interface QuotationDetailForm {

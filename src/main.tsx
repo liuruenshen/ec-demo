@@ -106,6 +106,15 @@ const router = createBrowserRouter([
                       },
                     ],
                   },
+                  {
+                    path: 'show-quotation',
+                    children: [
+                      {
+                        path: ':quotationId',
+                        element: <QuotationAdapter />,
+                      },
+                    ],
+                  },
                 ],
               },
             ],

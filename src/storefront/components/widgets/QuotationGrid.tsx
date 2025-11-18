@@ -1,32 +1,19 @@
 import { getProductsMap } from '@/storefront/model/products';
 import { getQuotations } from '@/storefront/model/quotations';
 import { LoginOutletContext } from '@/storefront/types/loginOutletContext';
-import { QuotationDetailOutletContext } from '@/storefront/types/productDetailOutletContext';
 import { QuotationDetail } from '@/storefront/types/quotation';
 import ReplyIcon from '@mui/icons-material/Reply';
 import { GridActionsCellItem, GridColDef } from '@mui/x-data-grid';
-import { useEffect, useMemo, useState } from 'react';
-import { Outlet, useMatch, useNavigate, useOutletContext } from 'react-router';
+import { useMemo } from 'react';
+import { Outlet, useNavigate, useOutletContext } from 'react-router';
 import { SingleClickEditingGrid } from '../ui/SingleClickEditingGrid';
 
 export function QuotationGrid() {
   const quotationItems = useMemo(() => getQuotations(), []);
   const productsMap = useMemo(() => getProductsMap(), []);
   const loginContext = useOutletContext<LoginOutletContext>();
-  const matches = useMatch(
-    '/storefront/quotation-list/show-product/:quotationId',
-  );
-  const navigate = useNavigate();
-  const showProductByQuotationId = matches?.params.quotationId || '';
 
-  const [quotationContext, setQuotationContext] =
-    useState<QuotationDetailOutletContext>({
-      ...loginContext,
-      open: false,
-      closeHandler: async () => {
-        await navigate('/storefront/quotation-list');
-      },
-    });
+  const navigate = useNavigate();
 
   const columns: GridColDef<QuotationDetail>[] = useMemo(() => {
     return [
@@ -76,7 +63,14 @@ export function QuotationGrid() {
         flex: 1,
         renderCell(params) {
           return (
-            <div className="flex h-full w-full flex-row px-2 py-4">
+            <div
+              className="flex h-full w-full cursor-pointer flex-row px-2 py-4"
+              onClick={() => {
+                void navigate(
+                  `/storefront/quotation-list/show-quotation/${params.row.quotationUUID}`,
+                );
+              }}
+            >
               <div className="overflow-hidden text-left leading-6 whitespace-pre-wrap">
                 {params.row.quotationDetail}
               </div>
@@ -94,7 +88,14 @@ export function QuotationGrid() {
         flex: 1,
         renderCell(params) {
           return (
-            <div className="flex h-full w-full flex-row px-2 py-4">
+            <div
+              className="flex h-full w-full cursor-pointer flex-row px-2 py-4"
+              onClick={() => {
+                void navigate(
+                  `/storefront/quotation-list/show-quotation/${params.row.quotationUUID}`,
+                );
+              }}
+            >
               <div className="overflow-hidden text-left leading-6 whitespace-pre-wrap">
                 {params.row.contactInfo}
               </div>
@@ -112,7 +113,14 @@ export function QuotationGrid() {
         flex: 1,
         renderCell(params) {
           return (
-            <div className="flex h-full w-full flex-row px-2 py-4">
+            <div
+              className="flex h-full w-full cursor-pointer flex-row px-2 py-4"
+              onClick={() => {
+                void navigate(
+                  `/storefront/quotation-list/show-quotation/${params.row.quotationUUID}`,
+                );
+              }}
+            >
               <div className="overflow-hidden text-left leading-6 whitespace-pre-wrap">
                 {params.row.other}
               </div>
@@ -134,7 +142,14 @@ export function QuotationGrid() {
             .at(-1);
 
           return (
-            <div className="flex h-full w-full flex-row px-2 py-4">
+            <div
+              className="flex h-full w-full cursor-pointer flex-row px-2 py-4"
+              onClick={() => {
+                void navigate(
+                  `/storefront/quotation-list/show-quotation/${params.row.quotationUUID}?last-supplier-reply=true`,
+                );
+              }}
+            >
               <div className="overflow-hidden text-left leading-6 whitespace-pre-wrap">
                 {messages ? messages.content : '尚無回應'}
               </div>
@@ -147,30 +162,24 @@ export function QuotationGrid() {
         type: 'actions',
         width: 150,
         sortable: false,
-        getActions() {
+        getActions(params) {
           return [
             <GridActionsCellItem
               key="reply"
               label="回覆"
               showInMenu={false}
               icon={<ReplyIcon />}
+              onClick={() => {
+                void navigate(
+                  `/storefront/quotation-list/show-quotation/${params.row.quotationUUID}?goto-reply-message-input=true`,
+                );
+              }}
             />,
           ];
         },
       },
     ];
   }, [productsMap, navigate]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setQuotationContext((prev) => {
-      return {
-        ...prev,
-        open: !!showProductByQuotationId,
-        quotationUUID: showProductByQuotationId,
-      };
-    });
-  }, [showProductByQuotationId]);
 
   return (
     <>
@@ -180,7 +189,7 @@ export function QuotationGrid() {
         columns={columns}
         getRowId={(param) => param.quotationUUID}
       />
-      <Outlet context={quotationContext} />
+      <Outlet context={loginContext} />
     </>
   );
 }

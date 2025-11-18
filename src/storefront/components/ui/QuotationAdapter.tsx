@@ -1,24 +1,53 @@
-import { getQuotationByUUID } from '@/storefront/model/quotations';
-import { QuotationDetailOutletContext } from '@/storefront/types/productDetailOutletContext';
-import { useMatch, useOutletContext } from 'react-router';
+import { useQuotationMatch } from '@/storefront/hooks/useQuotationMatch';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router';
 import { ProductDetailDialog } from './ProductDetailDialog';
+import { QuotationDetailDialog } from './QuotationDetailDialog';
 
 export function QuotationAdapter() {
-  const showProductMatch = useMatch(
-    '/storefront/quotation-list/show-product/:quotationId',
-  );
-  const context = useOutletContext<QuotationDetailOutletContext>();
+  const { quotation, productId, segment } = useQuotationMatch();
+  const [params] = useSearchParams();
+  const lastSupplierReply = params.get('last-supplier-reply') === 'true';
+  const goToReplyMessageInput =
+    params.get('goto-reply-message-input') === 'true';
+  const navigate = useNavigate();
 
-  const quotationId = showProductMatch?.params.quotationId;
-  const quotation = getQuotationByUUID(quotationId || '');
-  const productId = quotation ? quotation.productId : null;
+  const [context, setContext] = useState({
+    open: false,
+    closeHandler: async () => {
+      await navigate('/storefront/quotation-list');
+    },
+  });
 
-  if (showProductMatch && productId) {
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setContext((prev) => {
+      return {
+        ...prev,
+        open: !!quotation?.quotationUUID,
+        quotationUUID: quotation?.quotationUUID,
+      };
+    });
+  }, [quotation?.quotationUUID]);
+
+  if (segment === 'product' && productId) {
     return (
       <ProductDetailDialog
         productId={productId}
         onClose={context.closeHandler}
         open={context.open}
+      />
+    );
+  }
+
+  if (segment === 'quotation' && quotation) {
+    return (
+      <QuotationDetailDialog
+        quotationUUID={quotation.quotationUUID}
+        onClose={context.closeHandler}
+        open={context.open}
+        goToLastSupplierReply={lastSupplierReply}
+        goToReplyMessageInput={goToReplyMessageInput}
       />
     );
   }
