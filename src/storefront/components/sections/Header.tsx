@@ -1,9 +1,13 @@
+import accounts from '@/data/accounts.json';
 import { useProductContext } from '@/storefront/context/product';
+import { LoginOutletContext } from '@/storefront/types/loginOutletContext';
 import SearchIcon from '@mui/icons-material/Search';
 import Button from '@mui/material/Button';
 import InputAdornment from '@mui/material/InputAdornment';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useOutletContext } from 'react-router';
 
 interface LinkProps {
   children: React.ReactNode;
@@ -31,6 +35,19 @@ function LinkBlock({ children, to }: LinkProps) {
 export function Header({ userId, userName, logout }: HeaderProps) {
   const { setKeyword } = useProductContext();
   const navigate = useNavigate();
+  const { setErpUserInfo, erpUserInfo } =
+    useOutletContext<LoginOutletContext>();
+
+  function loginErpAsAnotherUser(organizationUUID: string) {
+    const account = accounts.find(
+      (acc) => acc.organizationUUID === organizationUUID,
+    );
+    if (!account) {
+      return;
+    }
+
+    setErpUserInfo(account.email, account.userName, account.organizationUUID);
+  }
 
   return (
     <div className="flex flex-row items-center justify-end gap-4 p-2">
@@ -70,8 +87,24 @@ export function Header({ userId, userName, logout }: HeaderProps) {
             void navigate('/erp');
           }}
         >
-          {userName}
+          {erpUserInfo ? erpUserInfo.userName : userName}
         </Button>
+      ) : null}
+      {userId && import.meta.env.MODE === 'development' ? (
+        <Select
+          className="w-30"
+          variant="standard"
+          size="small"
+          onChange={(e) => {
+            loginErpAsAnotherUser(e.target.value as string);
+          }}
+        >
+          {accounts.map((account) => (
+            <MenuItem key={account.email} value={account.organizationUUID}>
+              {account.email}
+            </MenuItem>
+          ))}
+        </Select>
       ) : null}
       {userId ? (
         <Button

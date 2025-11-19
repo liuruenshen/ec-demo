@@ -18,6 +18,9 @@ const App = () => {
   const [organizationUUID, setOrganizationUUID] = useState<string | null>(null);
   const [searchParams] = useSearchParams();
   const redirectUrl = searchParams.get('redirect');
+  const [erpUserInfo, setErpUserInfo] = useState<
+    LoginOutletContext['erpUserInfo'] | null
+  >(null);
 
   const navigate = useNavigate();
 
@@ -46,11 +49,19 @@ const App = () => {
       setUserName(userName);
       setOrganizationUUID(organizationUUID);
     },
+    setErpUserInfo: (
+      userId: string,
+      userName: string,
+      organizationUUID: string,
+    ) => {
+      setErpUserInfo({ userId, userName, organizationUUID });
+    },
     logout,
     loginToken,
     userId,
     userName,
     organizationUUID,
+    erpUserInfo: erpUserInfo ?? undefined,
   };
 
   useEffect(() => {

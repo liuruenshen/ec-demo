@@ -5,8 +5,8 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 
 import App from '@/App';
+import { AccessControl as ErpAccessControl } from '@/erp/components/widgets/AccessControl';
 import { QuotationAdapter as ErpQuotationAdapter } from '@/erp/components/widgets/QuotationAdapter';
-import { Main as ErpMain } from '@/erp/layouts/Main';
 import { QuotationList as ErpQuotationList } from '@/erp/pages/QuotationList';
 import Entry from '@/layouts/Entry';
 import { AccessControl } from '@/storefront/components/widgets/AccessControl';
@@ -23,6 +23,9 @@ import { QuotationList } from '@/storefront/pages/QuotationList';
 import { RequestForQuotation } from '@/storefront/pages/RequestForQuotation';
 import { Tenders } from '@/storefront/pages/Tender';
 import { WishList } from '@/storefront/pages/WishList';
+import { ContextControl } from './erp/components/widgets/ContextControl';
+import { Main } from './erp/layouts/Main';
+import { ProductManagement } from './erp/pages/ProductManagement';
 
 const router = createBrowserRouter([
   {
@@ -140,31 +143,44 @@ const router = createBrowserRouter([
       },
       {
         element: (
-          <AccessControl>
-            <ErpMain />
-          </AccessControl>
+          <ErpAccessControl>
+            <ContextControl />
+          </ErpAccessControl>
         ),
         path: 'erp',
         children: [
           {
-            path: 'quotation-list',
-            element: <ErpQuotationList />,
+            index: true,
+            element: <Main />,
+          },
+          {
+            element: <Main />,
             children: [
               {
-                path: 'show-product',
-                children: [
-                  {
-                    path: ':quotationId',
-                    element: <ErpQuotationAdapter />,
-                  },
-                ],
+                path: 'product-management',
+                element: <ProductManagement />,
               },
               {
-                path: 'show-quotation',
+                path: 'quotation-list',
+                element: <ErpQuotationList />,
                 children: [
                   {
-                    path: ':quotationId',
-                    element: <ErpQuotationAdapter />,
+                    path: 'show-product',
+                    children: [
+                      {
+                        path: ':quotationId',
+                        element: <ErpQuotationAdapter />,
+                      },
+                    ],
+                  },
+                  {
+                    path: 'show-quotation',
+                    children: [
+                      {
+                        path: ':quotationId',
+                        element: <ErpQuotationAdapter />,
+                      },
+                    ],
                   },
                 ],
               },

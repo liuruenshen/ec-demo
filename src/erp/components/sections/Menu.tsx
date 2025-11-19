@@ -1,14 +1,34 @@
-import { Link } from 'react-router';
+import { useEffect } from 'react';
+import { Link, useMatch, useNavigate } from 'react-router';
 
 export function Menu() {
+  const navigate = useNavigate();
+  const urlMatch = useMatch('/erp/:secondSegment/*');
+  const secondSegment = urlMatch?.params.secondSegment || '';
+
+  useEffect(() => {
+    if (!secondSegment) {
+      void navigate('/erp/product-management');
+    }
+  }, [navigate, secondSegment]);
+
   return (
-    <section className="flex w-full flex-col items-center gap-4 p-4 pt-8">
+    <section
+      className="group flex w-full flex-col items-center gap-6 p-4 pt-8"
+      data-second-segment={secondSegment}
+    >
       <h2 className="pb-4 text-xl tracking-wider">管理介面</h2>
       <Link
         to="/erp/quotation-list"
-        className="cursor-pointer rounded-lg border border-gray-400 px-8 py-2 text-xl tracking-widest hover:bg-gray-200 hover:text-black"
+        className="cursor-pointer rounded-lg border border-gray-400 px-8 py-2 text-xl tracking-widest group-[[data-second-segment='quotation-list']]:border-0 group-[[data-second-segment='quotation-list']]:bg-cornflower-blue hover:bg-gray-200 hover:text-black"
       >
         報價請求單
+      </Link>
+      <Link
+        to="/erp/product-management"
+        className="cursor-pointer rounded-lg border border-gray-400 px-8 py-2 text-xl tracking-widest group-[[data-second-segment='product-management']]:border-0 group-[[data-second-segment='product-management']]:bg-cornflower-blue hover:bg-gray-200 hover:text-black"
+      >
+        產品管理
       </Link>
     </section>
   );

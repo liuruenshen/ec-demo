@@ -5,6 +5,10 @@ export function getProduct(productId: string) {
   return product;
 }
 
+export function getProductsBySupplier(supplierId: string) {
+  return Products.filter((item) => item.supplierUUID === supplierId);
+}
+
 export function getProductsMap() {
   return Object.fromEntries(Products.map((item) => [item.productUUID, item]));
 }
