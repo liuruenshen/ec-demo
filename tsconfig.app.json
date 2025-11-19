@@ -30,7 +30,9 @@
     "src/**/*.test.jsx",
     "vitest.config.ts",
     "vitest.config.mts",
-    "eslint.config.mts"
+    "eslint.config.mts",
+    "next.config.ts",
+    "postcss.config.mjs"
   ],
   "include": [
     "src/**/*.js",

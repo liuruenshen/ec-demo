@@ -32,6 +32,7 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       host: true, // Allow external connections (needed for Docker)
       open: true,
+      allowedHosts: ['storefront.biznet.local-dev', 'erp.biznet.local-dev'],
     },
     build: {
       outDir: 'dist',
