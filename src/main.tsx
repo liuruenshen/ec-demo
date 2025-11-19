@@ -1,7 +1,6 @@
 import '@/i18n'; // Initialize i18n configuration
 import '@/styles/main.css'; // Global styles
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 
 import App from '@/App';
@@ -192,11 +191,12 @@ const router = createBrowserRouter([
   },
 ]);
 
-const rootElement = document.getElementById('root');
-if (rootElement) {
-  createRoot(rootElement).render(
+export function RenderApp() {
+  return (
     <StrictMode>
       <RouterProvider router={router} />
-    </StrictMode>,
+    </StrictMode>
   );
 }
+
+export default RenderApp;

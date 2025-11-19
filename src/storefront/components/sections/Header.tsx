@@ -90,7 +90,7 @@ export function Header({ userId, userName, logout }: HeaderProps) {
           {erpUserInfo ? erpUserInfo.userName : userName}
         </Button>
       ) : null}
-      {userId && import.meta.env.MODE === 'development' ? (
+      {userId && process.env.NODE_ENV === 'development' ? (
         <Select
           className="w-30"
           variant="standard"

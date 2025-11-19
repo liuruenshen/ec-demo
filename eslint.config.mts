@@ -2,7 +2,6 @@ import eslint from '@eslint/js';
 import eslintConfigPrettier from 'eslint-config-prettier/flat';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactHooks from 'eslint-plugin-react-hooks';
-import reactRefresh from 'eslint-plugin-react-refresh';
 import { defineConfig } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -11,17 +10,7 @@ export default defineConfig(
   eslint.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
   reactHooks.configs.flat['recommended-latest'],
-  reactRefresh.configs.recommended,
   eslintConfigPrettier,
-  // ...existing code...
-  {
-    languageOptions: {
-      parserOptions: {
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname,
-      },
-    },
-  },
   {
     ignores: [
       'dist',
@@ -68,6 +57,22 @@ export default defineConfig(
       '@typescript-eslint/no-unused-vars': 'off',
       '@typescript-eslint/no-non-null-assertion': 'off',
       'react-refresh/only-export-components': 'off',
+    },
+  },
+  // ...existing code...
+  {
+    languageOptions: {
+      parserOptions: {
+        projectService: {
+          allowDefaultProject: [
+            'next.config.ts',
+            'eslint.config.mts',
+            'vite.config.ts',
+          ],
+          defaultProject: 'tsconfig.app.json',
+        },
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
   },
 );

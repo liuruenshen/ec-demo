@@ -4,42 +4,17 @@
     "outDir": "dist",
     "tsBuildInfoFile": ".tsconfig.app.tsbuildinfo",
     "jsx": "react-jsx",
-    "lib": ["es2024", "dom", "dom.iterable"],
-    "types": [
-      "node",
-      "./src/tsDeclarations/i18n.d.ts",
-      "./src/tsDeclarations/vite-env.d.ts",
-      "react",
-      "react-dom"
-    ],
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "rootDir": "src",
     "paths": {
       "@/*": ["./src/*"]
     }
   },
-  "exclude": [
-    "out-tsc",
-    "dist",
-    "src/**/*.spec.ts",
-    "src/**/*.test.ts",
-    "src/**/*.spec.tsx",
-    "src/**/*.test.tsx",
-    "src/**/*.spec.js",
-    "src/**/*.test.js",
-    "src/**/*.spec.jsx",
-    "src/**/*.test.jsx",
-    "vitest.config.ts",
-    "vitest.config.mts",
-    "eslint.config.mts",
-    "next.config.ts",
-    "postcss.config.mjs"
-  ],
   "include": [
-    "src/**/*.js",
-    "src/**/*.jsx",
-    "src/**/*.ts",
-    "src/**/*.tsx",
-    "src/**/*.json",
-    "src/i18n/locales/*.json"
-  ]
+    "./src",
+    "./dist/types/**/*.ts",
+    "./next-env.d.ts",
+    "./src/**/*.json"
+  ],
+  "exclude": ["./node_modules"]
 }

@@ -79,3 +79,7 @@ local/
 e2e-results/
 .sonarlint
 .vite
+
+.next
+next-env.d.ts
+build

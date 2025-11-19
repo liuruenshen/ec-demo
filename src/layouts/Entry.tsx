@@ -18,7 +18,7 @@ export function Entry({ className, containerClassName }: EntryLayoutProps) {
   return (
     <div
       className={clsx(
-        'bg-columbia-blue dark:bg-charleston-green-lighter relative flex h-screen min-h-screen w-screen items-center justify-center [background-image:url("/images/bkg.webp")] bg-contain bg-center bg-repeat-x',
+        'bg-columbia-blue dark:bg-charleston-green-lighter relative flex h-screen min-h-screen w-screen items-center justify-center bg-contain bg-center bg-repeat-x',
         className,
       )}
     >
