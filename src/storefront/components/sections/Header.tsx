@@ -3,7 +3,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import Button from '@mui/material/Button';
 import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 interface LinkProps {
   children: React.ReactNode;
@@ -30,6 +30,7 @@ function LinkBlock({ children, to }: LinkProps) {
 
 export function Header({ userId, userName, logout }: HeaderProps) {
   const { setKeyword } = useProductContext();
+  const navigate = useNavigate();
 
   return (
     <div className="flex flex-row items-center justify-end gap-4 p-2">
@@ -65,6 +66,9 @@ export function Header({ userId, userName, logout }: HeaderProps) {
           size="small"
           color="primary"
           className="normal-case"
+          onClick={() => {
+            void navigate('/erp');
+          }}
         >
           {userName}
         </Button>

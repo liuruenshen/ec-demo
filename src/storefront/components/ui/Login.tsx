@@ -1,3 +1,4 @@
+import accounts from '@/data/accounts.json';
 import { LoginProps } from '@/storefront/types/loginOutletContext';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
@@ -5,13 +6,6 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Paper from '@mui/material/Paper';
 import TextField from '@mui/material/TextField';
 import { useState } from 'react';
-
-const MOCKED_LOGIN_INFO = {
-  email: 'admin@babybox.com.tw',
-  pass: '1qaz2wsx3edc',
-  userName: 'Babybox Admin',
-  organizationUUID: 'org-1234',
-};
 
 async function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -33,14 +27,16 @@ export function Login({ onLoginSuccess }: LoginProps) {
 
     try {
       await sleep(Math.random() * 2000); // Simulate network delay
-      if (
-        email === MOCKED_LOGIN_INFO.email &&
-        password === MOCKED_LOGIN_INFO.pass
-      ) {
+
+      const loginInfo = accounts.find(
+        (info) => info.email === email && info.pass === password,
+      );
+
+      if (loginInfo) {
         onLoginSuccess?.(
-          MOCKED_LOGIN_INFO.email,
-          MOCKED_LOGIN_INFO.userName,
-          MOCKED_LOGIN_INFO.organizationUUID,
+          loginInfo.email,
+          loginInfo.userName,
+          loginInfo.organizationUUID,
         );
       } else {
         setIsError(true);

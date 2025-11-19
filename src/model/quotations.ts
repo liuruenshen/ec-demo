@@ -1,5 +1,5 @@
+import { QuotationDetail, QuotationItems } from '@/storefront/types/quotation';
 import { format } from 'date-fns';
-import { QuotationDetail, QuotationItems } from '../types/quotation';
 
 export function getQuotations() {
   const quotations = window.localStorage.getItem('quotationItems') || '[]';
@@ -7,6 +7,25 @@ export function getQuotations() {
   try {
     // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return JSON.parse(quotations) as QuotationItems;
+  } catch {
+    return [];
+  }
+}
+
+interface GetRequestOfQuotationsParams {
+  supplierUUID: string;
+}
+
+export function getRequestOfQuotations({
+  supplierUUID,
+}: GetRequestOfQuotationsParams) {
+  const quotations = window.localStorage.getItem('quotationItems') || '[]';
+
+  try {
+    const items = JSON.parse(quotations) as QuotationItems;
+    return items.filter(
+      (item) => item.supplierUUID === supplierUUID,
+    ) as QuotationItems;
   } catch {
     return [];
   }
@@ -34,7 +53,11 @@ export function getQuotationByUUID(quotationUUID: string) {
   );
 }
 
-export function saveQuotationMessage(message: string, quotationUUID: string) {
+export function saveQuotationMessage(
+  message: string,
+  quotationUUID: string,
+  source: 'buyer' | 'supplier',
+) {
   const quotation = getQuotationByUUID(quotationUUID);
   if (!quotation) {
     return;
@@ -45,7 +68,7 @@ export function saveQuotationMessage(message: string, quotationUUID: string) {
       ...(quotation.messages || []),
       {
         content: message,
-        source: 'buyer',
+        source,
         date: format(new Date(), 'yyyy-MM-dd HH:mm:ss'),
       },
     ],

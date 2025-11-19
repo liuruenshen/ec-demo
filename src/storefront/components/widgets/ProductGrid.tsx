@@ -1,5 +1,5 @@
+import { filterProducts } from '@/model/products';
 import { useProductContext } from '@/storefront/context/product';
-import { filterProducts } from '@/storefront/model/products';
 import Paper from '@mui/material/Paper';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router';

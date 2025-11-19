@@ -20,6 +20,46 @@
     "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
   },
   {
+    "name": "Engine Block (8-Cylinder)",
+    "weight": "220 kg",
+    "dimension": "65x55x45 cm",
+    "supplierName": "EngineWorks Inc.",
+    "manufacturingDate": "2023-01-15",
+    "shippingMethods": ["Air", "Sea", "Road"],
+    "url": "/images/engine-block-8-cylinder.png",
+    "category": "Vehicle Manufacturing",
+    "characteristics": {
+      "material": "Aluminum",
+      "color": "Gray",
+      "compressionRatio": 10.5,
+      "cylinderCount": 8
+    },
+    "priceRanges": [3000, 6000],
+    "currency": "USD",
+    "productUUID": "123e4567-e89b-12d3-a456-426614173999",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
+  },
+  {
+    "name": "Engine Block (12-Cylinder)",
+    "weight": "250 kg",
+    "dimension": "70x60x50 cm",
+    "supplierName": "EngineWorks Inc.",
+    "manufacturingDate": "2023-01-15",
+    "shippingMethods": ["Air", "Sea", "Road"],
+    "url": "/images/engine-block-12-cylinder.png",
+    "category": "Vehicle Manufacturing",
+    "characteristics": {
+      "material": "Aluminum",
+      "color": "Silver",
+      "compressionRatio": 11.0,
+      "cylinderCount": 12
+    },
+    "priceRanges": [4000, 8000],
+    "currency": "USD",
+    "productUUID": "123e4567-e89b-12d3-a456-426614173998",
+    "supplierUUID": "987e6543-e21b-12d3-a456-426614174999"
+  },
+  {
     "productUUID": "123e4567-e89b-12d3-a456-426614174001",
     "name": "Transmission",
     "weight": "80 kg",

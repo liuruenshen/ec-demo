@@ -1,12 +1,12 @@
-import { getProductsMap } from '@/storefront/model/products';
-import { getQuotations } from '@/storefront/model/quotations';
+import { SingleClickEditingGrid } from '@/components/ui/SingleClickEditingGrid';
+import { getProductsMap } from '@/model/products';
+import { getQuotations } from '@/model/quotations';
 import { LoginOutletContext } from '@/storefront/types/loginOutletContext';
 import { QuotationDetail } from '@/storefront/types/quotation';
 import ReplyIcon from '@mui/icons-material/Reply';
 import { GridActionsCellItem, GridColDef } from '@mui/x-data-grid';
 import { useMemo } from 'react';
 import { Outlet, useNavigate, useOutletContext } from 'react-router';
-import { SingleClickEditingGrid } from '../ui/SingleClickEditingGrid';
 
 export function QuotationGrid() {
   const quotationItems = useMemo(() => getQuotations(), []);

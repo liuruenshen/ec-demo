@@ -1,4 +1,4 @@
-import { getQuotationByUUID } from '@/storefront/model/quotations';
+import { getQuotationByUUID } from '@/model/quotations';
 import Paper from '@mui/material/Paper';
 
 interface QuotationDetailProps {

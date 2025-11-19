@@ -1,4 +1,4 @@
-import { getProduct } from '@/storefront/model/products';
+import { getProduct } from '@/model/products';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import { useNavigate } from 'react-router';

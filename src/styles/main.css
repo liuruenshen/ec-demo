@@ -3,6 +3,8 @@
 @theme {
   --breakpoint-xxl: 120rem;
   --container-xxl: 90rem;
+  --color-metallic-blue: #3C467B;
+  --color-liberty: #50589C;
 }
 
 html, body {

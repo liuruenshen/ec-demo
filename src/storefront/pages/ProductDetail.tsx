@@ -2,8 +2,8 @@ import { ProductDetail as ProductDetailCmp } from '@/storefront/components/ui/Pr
 import { format } from 'date-fns';
 import { useEffect, useState } from 'react';
 import { Outlet, useMatch, useNavigate, useOutletContext } from 'react-router';
+import { getProduct } from '../../model/products';
 import { useRequestQuotation } from '../hooks/useRequestQuotation';
-import { getProduct } from '../model/products';
 import { LoginOutletContext } from '../types/loginOutletContext';
 import {
   ProductDetailOutletContext,

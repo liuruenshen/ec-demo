@@ -1,7 +1,4 @@
-import {
-  getQuotationByUUID,
-  saveQuotationMessage,
-} from '@/storefront/model/quotations';
+import { getQuotationByUUID, saveQuotationMessage } from '@/model/quotations';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import TextField from '@mui/material/TextField';
@@ -90,7 +87,7 @@ export function QuotationMessages({
         <Button
           variant="contained"
           onClick={() => {
-            saveQuotationMessage(message, quotationUUID);
+            saveQuotationMessage(message, quotationUUID, 'buyer');
             setMessage('');
           }}
         >

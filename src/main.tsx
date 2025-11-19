@@ -5,8 +5,13 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 
 import App from '@/App';
+import { QuotationAdapter as ErpQuotationAdapter } from '@/erp/components/widgets/QuotationAdapter';
+import { Main as ErpMain } from '@/erp/layouts/Main';
+import { QuotationList as ErpQuotationList } from '@/erp/pages/QuotationList';
 import Entry from '@/layouts/Entry';
-import { Main } from '@/layouts/Main';
+import { AccessControl } from '@/storefront/components/widgets/AccessControl';
+import { QuotationAdapter as StoreFrontQuotationAdapter } from '@/storefront/components/widgets/QuotationAdapter';
+import { Main as StoreFrontMain } from '@/storefront/layouts/Main';
 import { AboutUs } from '@/storefront/pages/AboutUs';
 import { Business } from '@/storefront/pages/Business';
 import { CompareProducts } from '@/storefront/pages/CompareProducts';
@@ -14,12 +19,10 @@ import { Home } from '@/storefront/pages/Home';
 import { Login } from '@/storefront/pages/Login';
 import { ProductDetail } from '@/storefront/pages/ProductDetail';
 import { Products } from '@/storefront/pages/Products';
+import { QuotationList } from '@/storefront/pages/QuotationList';
 import { RequestForQuotation } from '@/storefront/pages/RequestForQuotation';
 import { Tenders } from '@/storefront/pages/Tender';
 import { WishList } from '@/storefront/pages/WishList';
-import { QuotationAdapter } from './storefront/components/ui/QuotationAdapter';
-import { AccessControl } from './storefront/components/widgets/AccessControl';
-import { QuotationList } from './storefront/pages/QuotationList';
 
 const router = createBrowserRouter([
   {
@@ -27,7 +30,7 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       {
-        element: <Main />,
+        element: <StoreFrontMain />,
         children: [
           {
             index: true,
@@ -102,7 +105,7 @@ const router = createBrowserRouter([
                     children: [
                       {
                         path: ':quotationId',
-                        element: <QuotationAdapter />,
+                        element: <StoreFrontQuotationAdapter />,
                       },
                     ],
                   },
@@ -111,7 +114,7 @@ const router = createBrowserRouter([
                     children: [
                       {
                         path: ':quotationId',
-                        element: <QuotationAdapter />,
+                        element: <StoreFrontQuotationAdapter />,
                       },
                     ],
                   },
@@ -130,6 +133,40 @@ const router = createBrowserRouter([
               {
                 element: <Login />,
                 path: 'login',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        element: (
+          <AccessControl>
+            <ErpMain />
+          </AccessControl>
+        ),
+        path: 'erp',
+        children: [
+          {
+            path: 'quotation-list',
+            element: <ErpQuotationList />,
+            children: [
+              {
+                path: 'show-product',
+                children: [
+                  {
+                    path: ':quotationId',
+                    element: <ErpQuotationAdapter />,
+                  },
+                ],
+              },
+              {
+                path: 'show-quotation',
+                children: [
+                  {
+                    path: ':quotationId',
+                    element: <ErpQuotationAdapter />,
+                  },
+                ],
               },
             ],
           },

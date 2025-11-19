@@ -1,8 +1,8 @@
 import { useQuotationMatch } from '@/storefront/hooks/useQuotationMatch';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-import { ProductDetailDialog } from './ProductDetailDialog';
-import { QuotationDetailDialog } from './QuotationDetailDialog';
+import { ProductDetailDialog } from '../ui/ProductDetailDialog';
+import { QuotationDetailDialog } from '../ui/QuotationDetailDialog';
 
 export function QuotationAdapter() {
   const { quotation, productId, segment } = useQuotationMatch();
