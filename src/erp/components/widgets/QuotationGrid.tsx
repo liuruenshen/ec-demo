@@ -10,7 +10,6 @@ import { Outlet, useNavigate, useOutletContext } from 'react-router';
 
 export function QuotationGrid() {
   const loginContext = useOutletContext<LoginOutletContext>();
-  console.log('🚀 ~ QuotationGrid ~ loginContext:', loginContext);
   const quotationItems = useMemo(
     () =>
       getRequestOfQuotations({

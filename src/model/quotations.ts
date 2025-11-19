@@ -1,3 +1,4 @@
+import storedQuotations from '@/data/quotations.json';
 import { QuotationDetail, QuotationItems } from '@/storefront/types/quotation';
 import { format } from 'date-fns';
 
@@ -5,8 +6,9 @@ export function getQuotations() {
   const quotations = window.localStorage.getItem('quotationItems') || '[]';
 
   try {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-    return JSON.parse(quotations) as QuotationItems;
+    return storedQuotations.concat(
+      JSON.parse(quotations) as QuotationItems,
+    ) as QuotationItems;
   } catch {
     return [];
   }
@@ -19,11 +21,10 @@ interface GetRequestOfQuotationsParams {
 export function getRequestOfQuotations({
   supplierUUID,
 }: GetRequestOfQuotationsParams) {
-  const quotations = window.localStorage.getItem('quotationItems') || '[]';
+  const quotations = getQuotations();
 
   try {
-    const items = JSON.parse(quotations) as QuotationItems;
-    return items.filter(
+    return quotations.filter(
       (item) => item.supplierUUID === supplierUUID,
     ) as QuotationItems;
   } catch {

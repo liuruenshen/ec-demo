@@ -17,7 +17,9 @@ export function Menu() {
       className="group flex w-full flex-col items-center gap-6 p-4 pt-8"
       data-second-segment={secondSegment}
     >
-      <h2 className="pb-4 text-xl tracking-wider">管理介面</h2>
+      <h2 className="relative pb-4 text-xl tracking-wider">
+        <span>管理介面</span>
+      </h2>
       <Link
         to="/erp/quotation-list"
         className="cursor-pointer rounded-lg border border-gray-400 px-8 py-2 text-xl tracking-widest group-[[data-second-segment='quotation-list']]:border-0 group-[[data-second-segment='quotation-list']]:bg-cornflower-blue hover:bg-gray-200 hover:text-black"
