@@ -86,4 +86,5 @@ export async function saveQuotationMessage(
   };
 
   await saveQuotation(newQuotation);
+  return newQuotation;
 }

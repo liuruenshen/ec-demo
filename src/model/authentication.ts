@@ -1,3 +1,4 @@
+import { compareAsc } from 'date-fns';
 import { cookies } from 'next/headers';
 import fs from 'node:fs';
 import path, { dirname } from 'node:path';
@@ -12,6 +13,7 @@ export interface AuthenticationInfo {
   userId: string;
   userName: string;
   organizationUUID: string;
+  expirationDate: string;
   erpUserInfo?: {
     userId: string;
     userName: string;
@@ -80,8 +82,15 @@ export async function getAuthenticationInfo(
   loginToken: number,
 ): Promise<AuthenticationInfo | null> {
   const authInfo = await getAuthenticationInfoList();
+  const now = Date.now();
 
-  return authInfo?.find((info) => info.loginToken === loginToken) ?? null;
+  return (
+    authInfo?.find(
+      (info) =>
+        info.loginToken === loginToken &&
+        compareAsc(now, new Date(info.expirationDate)) < 0,
+    ) ?? null
+  );
 }
 
 export async function getLoginTokenFromCookie(): Promise<number | undefined> {

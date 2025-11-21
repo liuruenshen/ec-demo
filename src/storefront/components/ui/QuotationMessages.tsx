@@ -1,11 +1,14 @@
 'use client';
 
-import { saveQuotationMessageAction } from '@/actions/quotations';
+import {
+  saveQuotationMessageAction,
+  updateQuotationStateAction,
+} from '@/actions/quotations';
 import { QuotationDetail } from '@/storefront/types/quotation';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import TextField from '@mui/material/TextField';
-import { useActionState, useEffect, useState } from 'react';
+import { useActionState, useEffect, useState, useTransition } from 'react';
 
 interface QuotationMessagesProps {
   quotation: QuotationDetail;
@@ -22,9 +25,23 @@ export function QuotationMessages({
 }: QuotationMessagesProps) {
   const messages = quotation?.messages;
   const [message, setMessage] = useState('');
-  const [_state, saveQuotationMessage, pending] = useActionState(
+  const [_state, saveQuotationMessage, saveMsgPending] = useActionState(
     saveQuotationMessageAction,
     null,
+  );
+
+  const [__state, updateQuotationState, updateStatePending] = useActionState(
+    updateQuotationStateAction,
+    null,
+  );
+
+  const [_pending, startTransition] = useTransition();
+
+  const isUpdateStateDisabled = !!quotation.state.find(
+    (item) =>
+      item.state === 'buyer-accepted' ||
+      item.state === 'buyer-rejected' ||
+      item.state === 'supplier-rejected',
   );
 
   useEffect(() => {
@@ -93,11 +110,50 @@ export function QuotationMessages({
             required
           ></TextField>
         </div>
-        <div className="flex w-full justify-end" id="quotation-messages-input">
+
+        <div
+          className="flex w-full justify-end gap-5"
+          id="quotation-messages-input"
+        >
           <input type="hidden" name="quotationUUID" value={quotationUUID} />
           <input type="hidden" name="source" value="buyer" />
           <input type="hidden" name="message" value={message} />
-          <Button type="submit" loading={pending} variant="contained">
+          <Button
+            type="button"
+            loading={updateStatePending}
+            variant="outlined"
+            disabled={isUpdateStateDisabled}
+            onClick={() => {
+              startTransition(() => {
+                const form = new FormData();
+                form.append('quotationUUID', quotationUUID);
+                form.append('state', 'buyer-accepted');
+                form.append('source', 'buyer');
+                updateQuotationState(form);
+              });
+            }}
+          >
+            同意合約內容無誤且成立
+          </Button>
+          <Button
+            type="button"
+            loading={updateStatePending}
+            variant="outlined"
+            color="error"
+            disabled={isUpdateStateDisabled}
+            onClick={() => {
+              startTransition(() => {
+                const form = new FormData();
+                form.append('quotationUUID', quotationUUID);
+                form.append('state', 'buyer-rejected');
+                form.append('source', 'buyer');
+                updateQuotationState(form);
+              });
+            }}
+          >
+            婉拒合約內容並終止合作
+          </Button>
+          <Button type="submit" loading={saveMsgPending} variant="contained">
             提交回應
           </Button>
         </div>

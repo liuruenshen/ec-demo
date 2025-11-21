@@ -16,5 +16,17 @@
     "pass": "1qaz2wsx3edc",
     "userName": "Breaking System Admin",
     "organizationUUID": "987e6543-e21b-12d3-a456-426614174993"
+  },
+  {
+    "email": "admin@transmission.com.tw",
+    "pass": "1qaz2wsx3edc",
+    "userName": "Transmission Admin",
+    "organizationUUID": "987e6543-e21b-12d3-a456-426614174998"
+  },
+  {
+    "email": "admin@fuel-tech.com.tw",
+    "pass": "1qaz2wsx3edc",
+    "userName": "Fuel Tech Admin",
+    "organizationUUID": "987e6543-e21b-12d3-a456-426614174997"
   }
 ]

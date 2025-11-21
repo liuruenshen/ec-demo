@@ -3,10 +3,13 @@ import accounts from '@/data/accounts.json';
 import {
   AuthenticationInfo,
   clearAuthenticationInfo,
+  getAuthenticationInfo,
   getLoginTokenFromCookie,
   saveAuthentication,
   updateErpUserInfo,
 } from '@/model/authentication';
+import { addSeconds, format } from 'date-fns';
+import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
@@ -33,6 +36,10 @@ export async function authenticateUser(
         userId: loginInfo.userName,
         userName: loginInfo.userName,
         organizationUUID: loginInfo.organizationUUID,
+        expirationDate: format(
+          addSeconds(new Date(), 3600),
+          'yyyy-MM-dd HH:mm:ss',
+        ),
       };
 
       await saveAuthentication(authData);
@@ -95,12 +102,19 @@ export async function updateErpUserInfoAction(
   const organizationUUID = formData.get('organizationUUID') as string;
 
   const loginToken = (await getLoginTokenFromCookie()) ?? -1;
+  const authInfo = await getAuthenticationInfo(loginToken);
+
+  if (!authInfo) {
+    redirect('/storefront/login');
+  }
 
   await updateErpUserInfo(loginToken, {
     userId,
     userName,
     organizationUUID,
   });
+
+  revalidatePath('/storefront');
 
   return { success: true };
 }

@@ -1,4 +1,7 @@
-import { saveQuotationMessageAction } from '@/actions/quotations';
+import {
+  saveQuotationMessageAction,
+  updateQuotationStateAction,
+} from '@/actions/quotations';
 import { QuotationDetail as QuotationDetailType } from '@/storefront/types/quotation';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
@@ -16,10 +19,22 @@ export function QuotationMessages({
   goToLastBuyerReply = false,
   goToReplyMessageInput = false,
 }: QuotationMessagesProps) {
-  const messages = quotationDetail?.messages;
+  const messages = quotationDetail.messages;
   const [message, setMessage] = useState('');
   const [_state, action] = useActionState(saveQuotationMessageAction, null);
   const [_isPending, startTransition] = useTransition();
+
+  const [__state, updateQuotationState, updateStatePending] = useActionState(
+    updateQuotationStateAction,
+    null,
+  );
+
+  const isUpdateStateDisabled = !!quotationDetail.state.find(
+    (item) =>
+      item.state === 'supplier-accepted' ||
+      item.state === 'supplier-rejected' ||
+      item.state === 'buyer-rejected',
+  );
 
   useEffect(() => {
     if (!goToLastBuyerReply || !messages || messages.length === 0) {
@@ -76,16 +91,54 @@ export function QuotationMessages({
         );
       })}
       <div className="w-full rounded-sm bg-slate-100 p-4">輸入訊息</div>
-      <div className="w-full">
+      <div className="flex w-full flex-col items-end gap-2">
         <TextField
           className="w-full"
           multiline
           rows={8}
           onChange={(e) => setMessage(e.target.value)}
           value={message}
-        ></TextField>
+        />
       </div>
-      <div className="flex w-full justify-end" id="quotation-messages-input">
+      <div
+        className="flex w-full justify-end gap-8"
+        id="quotation-messages-input"
+      >
+        <Button
+          type="button"
+          loading={updateStatePending}
+          variant="outlined"
+          disabled={isUpdateStateDisabled}
+          onClick={() => {
+            startTransition(() => {
+              const form = new FormData();
+              form.append('quotationUUID', quotationDetail.quotationUUID);
+              form.append('state', 'supplier-accepted');
+              form.append('source', 'supplier');
+              updateQuotationState(form);
+            });
+          }}
+        >
+          同意合約內容無誤且成立
+        </Button>
+        <Button
+          type="button"
+          loading={updateStatePending}
+          variant="outlined"
+          color="error"
+          disabled={isUpdateStateDisabled}
+          onClick={() => {
+            startTransition(() => {
+              const form = new FormData();
+              form.append('quotationUUID', quotationDetail.quotationUUID);
+              form.append('state', 'supplier-rejected');
+              form.append('source', 'supplier');
+              updateQuotationState(form);
+            });
+          }}
+        >
+          婉拒合約內容並終止合作
+        </Button>
         <Button
           variant="contained"
           onClick={() => {

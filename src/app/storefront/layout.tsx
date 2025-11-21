@@ -19,7 +19,7 @@ export default async function LayoutStoreFrontMain({
         <header className="bg-gray-200 px-4 py-2 text-black">
           <Header
             userId={info?.userId ?? null}
-            userName={info?.userName ?? null}
+            userName={info?.erpUserInfo?.userName ?? info?.userName ?? null}
           />
         </header>
         <nav className="bg-sky-900 px-4 text-white">

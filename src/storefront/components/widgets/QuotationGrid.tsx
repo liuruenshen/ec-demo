@@ -2,7 +2,10 @@
 
 import { SingleClickEditingGrid } from '@/components/ui/SingleClickEditingGrid';
 import { getProductsMap } from '@/model/products';
-import { QuotationDetail, QuotationItems } from '@/storefront/types/quotation';
+import { QuotationItems } from '@/storefront/types/quotation';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ErrorIcon from '@mui/icons-material/Error';
+import InProgressIcon from '@mui/icons-material/Pending';
 import ReplyIcon from '@mui/icons-material/Reply';
 import { GridActionsCellItem, GridColDef } from '@mui/x-data-grid';
 import { useRouter } from 'next/navigation';
@@ -16,7 +19,40 @@ interface QuotationGridProps {
 export function QuotationGrid({ quotations, productsMap }: QuotationGridProps) {
   const router = useRouter();
 
-  const columns: GridColDef<QuotationDetail>[] = useMemo(() => {
+  const derivedQuotations = useMemo(() => {
+    const derivedQuotations = quotations.map((item) => {
+      let contractState = '';
+
+      const buyerAgreed = !!item.state.find(
+        (i) => i.state === 'buyer-accepted',
+      );
+
+      const supplierAgreed = !!item.state.find(
+        (i) => i.state === 'supplier-accepted',
+      );
+
+      const rejected = !!item.state.find(
+        (i) => i.state === 'buyer-rejected' || i.state === 'supplier-rejected',
+      );
+
+      if (buyerAgreed && supplierAgreed) {
+        contractState = '已成立合約';
+      } else if (rejected) {
+        contractState = '合約已終止';
+      } else {
+        contractState = '議價進行中';
+      }
+
+      return {
+        ...item,
+        contractState,
+      };
+    });
+
+    return derivedQuotations;
+  }, [quotations]);
+
+  const columns: GridColDef<(typeof derivedQuotations)[0]>[] = useMemo(() => {
     return [
       {
         field: 'date',
@@ -159,6 +195,31 @@ export function QuotationGrid({ quotations, productsMap }: QuotationGridProps) {
         },
       },
       {
+        field: 'contractState',
+        headerName: '合約狀態',
+        width: 80,
+        sortable: false,
+        align: 'center',
+        renderCell(params) {
+          const contractState = params.row.contractState;
+          return (
+            <div className="flex h-full w-full items-center justify-center">
+              <div>
+                {contractState === '議價進行中' && (
+                  <InProgressIcon fontSize="large" color="primary" />
+                )}
+                {contractState === '已成立合約' && (
+                  <CheckCircleIcon fontSize="large" color="primary" />
+                )}
+                {contractState === '合約已終止' && (
+                  <ErrorIcon fontSize="large" color="error" />
+                )}
+              </div>
+            </div>
+          );
+        },
+      },
+      {
         field: 'actions',
         type: 'actions',
         width: 150,
@@ -184,8 +245,8 @@ export function QuotationGrid({ quotations, productsMap }: QuotationGridProps) {
 
   return (
     <>
-      <SingleClickEditingGrid<QuotationDetail>
-        rows={quotations}
+      <SingleClickEditingGrid<(typeof derivedQuotations)[0]>
+        rows={derivedQuotations}
         rowHeight={200}
         columns={columns}
         getRowId={(param) => param.quotationUUID}
