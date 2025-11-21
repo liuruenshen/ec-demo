@@ -1,8 +1,9 @@
-import { filterProducts } from '@/model/products';
-import { useProductContext } from '@/storefront/context/product';
+'use client';
+
+import { Product } from '@/storefront/types/product';
+import Pagination from '@mui/material/Pagination';
 import Paper from '@mui/material/Paper';
-import { useMemo } from 'react';
-import { useNavigate } from 'react-router';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 interface ProductCardProps {
   imgUrl: string;
@@ -21,14 +22,18 @@ function ProductCard({
   weight,
   productId,
 }: ProductCardProps) {
-  const navigate = useNavigate();
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   function onError(event: React.SyntheticEvent<HTMLImageElement, Event>) {
     event.currentTarget.style.visibility = 'hidden';
   }
 
   function onClickCard() {
-    void navigate(`/storefront/product-detail/${productId}`);
+    const urlSearchParams = new URLSearchParams(searchParams ?? undefined);
+    router.push(
+      `/storefront/product-detail/${productId}?${urlSearchParams.toString()}`,
+    );
   }
 
   return (
@@ -53,50 +58,45 @@ function ProductCard({
 }
 
 interface ProductsGridProps {
-  category?: string;
+  products: Product[];
+  pageSize: number;
 }
 
-export function ProductsGrid({ category }: ProductsGridProps) {
-  const { keyword, sortBy, sortOrder } = useProductContext();
-
-  const filteredProducts = useMemo(() => {
-    return filterProducts(keyword || '', category || '');
-  }, [category, keyword]);
-
-  const sortedProducts = useMemo(() => {
-    if (sortBy === 'none') {
-      return filteredProducts;
-    }
-
-    return [...filteredProducts].sort((a, b) => {
-      if (
-        sortBy === 'name' ||
-        sortBy === 'category' ||
-        sortBy === 'supplierName'
-      ) {
-        if (sortOrder === 'asc') {
-          return a[sortBy].localeCompare(b[sortBy]);
-        } else {
-          return b[sortBy].localeCompare(a[sortBy]);
-        }
-      }
-      return 0;
-    });
-  }, [filteredProducts, sortBy, sortOrder]);
+export function ProductsGrid({ products, pageSize }: ProductsGridProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const path = usePathname();
+  const currentPage = Number(searchParams?.get('page') ?? '1');
 
   return (
-    <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4">
-      {sortedProducts.map((product, index) => (
-        <ProductCard
-          key={`product-${product.name}-${index}`}
-          imgUrl={product.url ?? ''}
-          productName={product.name}
-          manufacturer={product.supplierName}
-          dimension={product.dimension}
-          weight={product.weight}
-          productId={product.productUUID}
-        />
-      ))}
+    <div className="flex w-full flex-col items-stretch gap-8">
+      <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4">
+        {products.map((product, index) => (
+          <ProductCard
+            key={`product-${product.name}-${index}`}
+            imgUrl={product.url ?? ''}
+            productName={product.name}
+            manufacturer={product.supplierName}
+            dimension={product.dimension}
+            weight={product.weight}
+            productId={product.productUUID}
+          />
+        ))}
+      </div>
+      <Pagination
+        classes={{ root: 'flex justify-center' }}
+        shape="rounded"
+        size="large"
+        page={currentPage}
+        count={pageSize}
+        onChange={(_, page) => {
+          const urlSearchParams = new URLSearchParams(
+            searchParams ?? undefined,
+          );
+          urlSearchParams.set('page', page.toString());
+          router.push(`${path}?${urlSearchParams.toString()}`);
+        }}
+      />
     </div>
   );
 }

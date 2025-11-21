@@ -1,19 +1,20 @@
+'use client';
+
 import { SingleClickEditingGrid } from '@/components/ui/SingleClickEditingGrid';
 import { getProductsMap } from '@/model/products';
-import { getQuotations } from '@/model/quotations';
-import { LoginOutletContext } from '@/storefront/types/loginOutletContext';
-import { QuotationDetail } from '@/storefront/types/quotation';
+import { QuotationDetail, QuotationItems } from '@/storefront/types/quotation';
 import ReplyIcon from '@mui/icons-material/Reply';
 import { GridActionsCellItem, GridColDef } from '@mui/x-data-grid';
+import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
-import { Outlet, useNavigate, useOutletContext } from 'react-router';
 
-export function QuotationGrid() {
-  const quotationItems = useMemo(() => getQuotations(), []);
-  const productsMap = useMemo(() => getProductsMap(), []);
-  const loginContext = useOutletContext<LoginOutletContext>();
+interface QuotationGridProps {
+  quotations: QuotationItems;
+  productsMap: Record<string, ReturnType<typeof getProductsMap>[string]>;
+}
 
-  const navigate = useNavigate();
+export function QuotationGrid({ quotations, productsMap }: QuotationGridProps) {
+  const router = useRouter();
 
   const columns: GridColDef<QuotationDetail>[] = useMemo(() => {
     return [
@@ -44,8 +45,8 @@ export function QuotationGrid() {
                 alt="Product"
                 className="w-50 cursor-pointer rounded-xl"
                 onClick={() => {
-                  void navigate(
-                    `/storefront/quotation-list/show-product/${params.row.quotationUUID}`,
+                  router.push(
+                    `/storefront/product-detail/${params.row.productId}`,
                   );
                 }}
               />
@@ -66,7 +67,7 @@ export function QuotationGrid() {
             <div
               className="flex h-full w-full cursor-pointer flex-row px-2 py-4"
               onClick={() => {
-                void navigate(
+                router.push(
                   `/storefront/quotation-list/show-quotation/${params.row.quotationUUID}`,
                 );
               }}
@@ -91,7 +92,7 @@ export function QuotationGrid() {
             <div
               className="flex h-full w-full cursor-pointer flex-row px-2 py-4"
               onClick={() => {
-                void navigate(
+                router.push(
                   `/storefront/quotation-list/show-quotation/${params.row.quotationUUID}`,
                 );
               }}
@@ -116,7 +117,7 @@ export function QuotationGrid() {
             <div
               className="flex h-full w-full cursor-pointer flex-row px-2 py-4"
               onClick={() => {
-                void navigate(
+                router.push(
                   `/storefront/quotation-list/show-quotation/${params.row.quotationUUID}`,
                 );
               }}
@@ -145,7 +146,7 @@ export function QuotationGrid() {
             <div
               className="flex h-full w-full cursor-pointer flex-row px-2 py-4"
               onClick={() => {
-                void navigate(
+                router.push(
                   `/storefront/quotation-list/show-quotation/${params.row.quotationUUID}?last-supplier-reply=true`,
                 );
               }}
@@ -170,7 +171,7 @@ export function QuotationGrid() {
               showInMenu={false}
               icon={<ReplyIcon />}
               onClick={() => {
-                void navigate(
+                router.push(
                   `/storefront/quotation-list/show-quotation/${params.row.quotationUUID}?goto-reply-message-input=true`,
                 );
               }}
@@ -179,17 +180,16 @@ export function QuotationGrid() {
         },
       },
     ];
-  }, [productsMap, navigate]);
+  }, [productsMap, router]);
 
   return (
     <>
       <SingleClickEditingGrid<QuotationDetail>
-        rows={quotationItems}
+        rows={quotations}
         rowHeight={200}
         columns={columns}
         getRowId={(param) => param.quotationUUID}
       />
-      <Outlet context={loginContext} />
     </>
   );
 }

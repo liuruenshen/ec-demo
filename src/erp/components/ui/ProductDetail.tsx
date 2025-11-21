@@ -1,5 +1,6 @@
-import { getProduct } from '@/model/products';
+import { Product } from '@/storefront/types/product';
 import Paper from '@mui/material/Paper';
+import { Fragment } from 'react/jsx-runtime';
 
 const ShippingMethods = {
   Air: '空運',
@@ -8,13 +9,11 @@ const ShippingMethods = {
 };
 
 interface ProductDetailProps {
-  productId: string;
   showProductsGrid?: boolean;
+  product?: Product;
 }
 
-export function ProductDetail({ productId }: ProductDetailProps) {
-  const product = getProduct(productId);
-
+export function ProductDetail({ product }: ProductDetailProps) {
   if (!product) {
     return (
       <div className="w-full bg-red-500 p-4 text-center text-white">
@@ -83,7 +82,7 @@ export function ProductDetail({ productId }: ProductDetailProps) {
             <div className="grid w-full grid-cols-[auto_1fr] gap-4">
               {Object.entries(product.characteristics).map(([key, value]) => {
                 return (
-                  <>
+                  <Fragment key={key}>
                     <div
                       key={`${key}-label`}
                       className="rounded-md bg-slate-50 px-4 py-3 font-medium"
@@ -96,7 +95,7 @@ export function ProductDetail({ productId }: ProductDetailProps) {
                     >
                       {Array.isArray(value) ? value.join(',') : value}
                     </div>
-                  </>
+                  </Fragment>
                 );
               })}
             </div>

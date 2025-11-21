@@ -1,8 +1,7 @@
-import { getProductsBySupplier } from '@/model/products';
-import { LoginOutletContext } from '@/storefront/types/loginOutletContext';
+import { Product } from '@/storefront/types/product';
 import { camelCaseToTitle } from '@/utils/camelCaseToTitle';
 import Paper from '@mui/material/Paper';
-import { useOutletContext } from 'react-router';
+import { Fragment } from 'react/jsx-runtime';
 
 interface ProductCardProps {
   imgUrl: string;
@@ -22,31 +21,20 @@ function ProductCard({
   weight,
   characteristics,
 }: ProductCardProps) {
-  function onError(event: React.SyntheticEvent<HTMLImageElement, Event>) {
-    event.currentTarget.style.visibility = 'hidden';
-  }
-
   const entries = Object.entries(characteristics || {}).map(([key, value]) => (
-    <>
-      <div key={key} className="rounded-sm bg-gray-100 px-4 py-2 text-sm">
+    <Fragment key={key}>
+      <div className="rounded-sm bg-gray-100 px-4 py-2 text-sm">
         {camelCaseToTitle(key)}
       </div>
-      <div
-        key={`${key}-value`}
-        className="rounded-sm bg-gray-200 px-4 py-2 text-sm"
-      >
+      <div className="rounded-sm bg-gray-200 px-4 py-2 text-sm">
         {String(value)}
       </div>
-    </>
+    </Fragment>
   ));
 
   return (
     <Paper className="flex h-full flex-row items-start gap-2 p-3 hover:cursor-pointer hover:outline-2 hover:outline-amber-200">
-      <img
-        className="max-h-75 w-full max-w-75 min-w-40"
-        src={imgUrl}
-        onError={onError}
-      ></img>
+      <img className="max-h-75 w-full max-w-75 min-w-40" src={imgUrl}></img>
       <div className="flex h-full flex-1 flex-col items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
           <div className="text-lg font-bold">{productName}</div>
@@ -63,14 +51,18 @@ function ProductCard({
   );
 }
 
-export function ProductsGrid() {
-  const context = useOutletContext<LoginOutletContext>();
+interface ProductsGridProps {
+  products: Product[];
+  organizationUUID: string;
+}
 
-  if (!context.organizationUUID) {
+export function ProductsGrid({
+  products,
+  organizationUUID,
+}: ProductsGridProps) {
+  if (!organizationUUID) {
     return <div>無法取得產品資料</div>;
   }
-
-  const products = getProductsBySupplier(context.organizationUUID);
 
   return (
     <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(34rem,1fr))] gap-5">

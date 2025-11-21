@@ -1,14 +1,24 @@
-import storedQuotations from '@/data/quotations.json';
 import { QuotationDetail, QuotationItems } from '@/storefront/types/quotation';
 import { format } from 'date-fns';
+import fs from 'node:fs';
+import path, { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 
-export function getQuotations() {
-  const quotations = window.localStorage.getItem('quotationItems') || '[]';
+const QUOTATION_PATHS = path.resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  '../',
+  'data',
+  'quotations.json',
+);
+const writeFileAsync = promisify(fs.writeFile);
+const readFileAsync = promisify(fs.readFile);
+
+export async function getQuotations() {
+  const quotations = await readFileAsync(QUOTATION_PATHS, 'utf8');
 
   try {
-    return storedQuotations.concat(
-      JSON.parse(quotations) as QuotationItems,
-    ) as QuotationItems;
+    return JSON.parse(quotations) as QuotationItems;
   } catch {
     return [];
   }
@@ -18,10 +28,10 @@ interface GetRequestOfQuotationsParams {
   supplierUUID: string;
 }
 
-export function getRequestOfQuotations({
+export async function getRequestOfQuotations({
   supplierUUID,
 }: GetRequestOfQuotationsParams) {
-  const quotations = getQuotations();
+  const quotations = await getQuotations();
 
   try {
     return quotations.filter(
@@ -32,8 +42,8 @@ export function getRequestOfQuotations({
   }
 }
 
-export function saveQuotation(quotation: QuotationDetail) {
-  const quotations = getQuotations();
+export async function saveQuotation(quotation: QuotationDetail) {
+  const quotations = await getQuotations();
   const existingIndex = quotations.findIndex(
     (item) => item.quotationUUID === quotation.quotationUUID,
   );
@@ -44,22 +54,22 @@ export function saveQuotation(quotation: QuotationDetail) {
     quotations.push(quotation);
   }
 
-  window.localStorage.setItem('quotationItems', JSON.stringify(quotations));
+  await writeFileAsync(QUOTATION_PATHS, JSON.stringify(quotations), 'utf8');
 }
 
-export function getQuotationByUUID(quotationUUID: string) {
-  const quotations = getQuotations();
+export async function getQuotationByUUID(quotationUUID: string) {
+  const quotations = await getQuotations();
   return quotations.find(
     (quotation) => quotation.quotationUUID === quotationUUID,
   );
 }
 
-export function saveQuotationMessage(
+export async function saveQuotationMessage(
   message: string,
   quotationUUID: string,
   source: 'buyer' | 'supplier',
 ) {
-  const quotation = getQuotationByUUID(quotationUUID);
+  const quotation = await getQuotationByUUID(quotationUUID);
   if (!quotation) {
     return;
   }
@@ -75,5 +85,5 @@ export function saveQuotationMessage(
     ],
   };
 
-  saveQuotation(newQuotation);
+  await saveQuotation(newQuotation);
 }

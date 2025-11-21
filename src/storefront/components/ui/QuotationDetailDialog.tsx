@@ -1,36 +1,35 @@
+'use client';
+
+import { QuotationDetail } from '@/storefront/types/quotation';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-import { QuotationDetail } from './QuotationDetail';
-import { QuotationMessages } from './QuotationMessages';
+import { useRouter } from 'next/navigation';
+import { QuotationDetailWithMessage } from './QuotationDetailWithMessage';
 
 export interface QuotationDetailDialogProps {
-  open: boolean;
-  quotationUUID: string;
-  onClose: () => Promise<void>;
+  quotationDetail: QuotationDetail;
   goToLastSupplierReply?: boolean;
   goToReplyMessageInput?: boolean;
 }
 
 export function QuotationDetailDialog({
-  open,
-  quotationUUID,
-  onClose,
-  goToLastSupplierReply = false,
-  goToReplyMessageInput = false,
+  quotationDetail,
+  goToLastSupplierReply,
+  goToReplyMessageInput,
 }: QuotationDetailDialogProps) {
+  const router = useRouter();
+
+  const onClose = () => {
+    router.back();
+  };
+
   return (
-    <Dialog
-      open={open}
-      fullWidth={true}
-      maxWidth="lg"
-      onClose={() => void onClose()}
-    >
+    <Dialog open={true} fullWidth={true} maxWidth="lg" onClose={onClose}>
       <DialogTitle className="p-4 text-center">詢價單</DialogTitle>
       <DialogContent className="flex h-full w-full flex-col gap-8">
-        <QuotationDetail quotationUUID={quotationUUID} />
-        <QuotationMessages
-          quotationUUID={quotationUUID}
+        <QuotationDetailWithMessage
+          quotationDetail={quotationDetail}
           goToLastSupplierReply={goToLastSupplierReply}
           goToReplyMessageInput={goToReplyMessageInput}
         />

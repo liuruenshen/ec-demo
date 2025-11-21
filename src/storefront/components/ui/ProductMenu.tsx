@@ -1,19 +1,61 @@
-import Products from '@/data/products.json';
-import { useProductContext } from '@/storefront/context/product';
+'use client';
+
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Paper from '@mui/material/Paper';
 import Select from '@mui/material/Select';
-import { Link } from 'react-router';
+import Link from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 
 interface ProductMenuProps {
-  category?: string;
+  categories: string[];
 }
 
-export function ProductMenu({ category: selectedCategory }: ProductMenuProps) {
-  const categories = new Set(Products.map((item) => item.category));
-  const { setSortBy, setSortOrder } = useProductContext();
+export function ProductMenu({ categories }: ProductMenuProps) {
+  const [sortBy, setSortBy] = useState<
+    'none' | 'name' | 'supplierName' | 'category'
+  >('none');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  const searchParams = useSearchParams();
+  const path = usePathname();
+  const router = useRouter();
+  const searchRef = useRef(() => {});
+  const selectedCategory = decodeURIComponent(
+    searchParams?.get('category') ?? '',
+  );
+
+  function search() {
+    const params = new URLSearchParams(searchParams ?? undefined);
+    if (sortBy === 'none') {
+      params.delete('sort-by');
+    } else {
+      params.set('sort-by', sortBy);
+    }
+
+    if (sortOrder) {
+      params.set('sort-order', sortOrder);
+    } else {
+      params.delete('sort-order');
+    }
+
+    router.replace(`${path}?${params.toString()}`);
+  }
+  // eslint-disable-next-line
+  searchRef.current = search;
+
+  function getCategoryLink(category: string) {
+    const params = new URLSearchParams(searchParams ?? undefined);
+    if (category) {
+      params.set('category', encodeURIComponent(category));
+    }
+    return `${path}?${params.toString()}`;
+  }
+
+  useEffect(() => {
+    searchRef.current();
+  }, [sortBy, sortOrder]);
 
   return (
     <Paper
@@ -29,7 +71,7 @@ export function ProductMenu({ category: selectedCategory }: ProductMenuProps) {
             }`}
             key={`category-${category}`}
           >
-            <Link to={`/storefront/products/${category}`}>{category}</Link>
+            <Link href={getCategoryLink(category)}>{category}</Link>
           </li>
         ))}
       </ul>
@@ -41,7 +83,8 @@ export function ProductMenu({ category: selectedCategory }: ProductMenuProps) {
           <Select
             labelId="product-sort-by-label"
             className="text-black"
-            onChange={(e) => setSortBy(e.target.value as string)}
+            onChange={(e) => setSortBy(e.target.value)}
+            value={sortBy}
           >
             <MenuItem value="none">無</MenuItem>
             <MenuItem value="name">產品名稱</MenuItem>
@@ -56,7 +99,8 @@ export function ProductMenu({ category: selectedCategory }: ProductMenuProps) {
           <Select
             labelId="product-sort-order-label"
             className="text-black"
-            onChange={(e) => setSortOrder(e.target.value as 'asc' | 'desc')}
+            onChange={(e) => setSortOrder(e.target.value)}
+            value={sortOrder}
           >
             <MenuItem value="asc">升冪</MenuItem>
             <MenuItem value="desc">降冪</MenuItem>
@@ -66,7 +110,7 @@ export function ProductMenu({ category: selectedCategory }: ProductMenuProps) {
       <div className="py-5">
         <Link
           className="rounded-md px-5 py-3 tracking-wider text-blue-600 hover:bg-neutral-100"
-          to="/storefront/quotation-list"
+          href="/storefront/quotation-list"
         >
           檢視詢價記錄
         </Link>

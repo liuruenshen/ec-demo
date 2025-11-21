@@ -1,13 +1,17 @@
+'use client';
+
+import { logout, updateErpUserInfoAction } from '@/actions/authentication';
 import accounts from '@/data/accounts.json';
-import { useProductContext } from '@/storefront/context/product';
-import { LoginOutletContext } from '@/storefront/types/loginOutletContext';
+import { useDebounce } from '@/storefront/hooks/useDebounce';
 import SearchIcon from '@mui/icons-material/Search';
 import Button from '@mui/material/Button';
 import InputAdornment from '@mui/material/InputAdornment';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
-import { Link, useNavigate, useOutletContext } from 'react-router';
+import Link from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useActionState, useState, useTransition } from 'react';
 
 interface LinkProps {
   children: React.ReactNode;
@@ -25,18 +29,39 @@ function LinkBlock({ children, to }: LinkProps) {
   return (
     <Link
       className="cursor-pointer rounded-md px-2 py-1 hover:underline"
-      to={to}
+      href={to}
     >
       {children}
     </Link>
   );
 }
 
-export function Header({ userId, userName, logout }: HeaderProps) {
-  const { setKeyword } = useProductContext();
-  const navigate = useNavigate();
-  const { setErpUserInfo, erpUserInfo } =
-    useOutletContext<LoginOutletContext>();
+export function Header({ userId, userName }: HeaderProps) {
+  const [erpOrganizationUUID, setErpOrganizationUUID] = useState<string>('');
+  const [_state, logoutAction] = useActionState(logout, null);
+  const [_sstate, updateErpUserInfo] = useActionState(
+    updateErpUserInfoAction,
+    null,
+  );
+  const [pending, startTransition] = useTransition();
+  const router = useRouter();
+  const path = usePathname() ?? '/';
+  const searchParams = useSearchParams();
+  const searchKeyword = searchParams?.get('keyword') ?? '';
+  const debouncedFn = useDebounce<[string]>({
+    fn: (kw: string) => {
+      const currentParams = new URLSearchParams(searchParams ?? undefined);
+      currentParams.set('page', '1');
+      if (kw.trim() === '') {
+        currentParams.delete('keyword');
+      } else {
+        currentParams.set('keyword', encodeURIComponent(kw));
+      }
+
+      router.replace(`${path}?${currentParams.toString()}`);
+    },
+    delay: 300,
+  });
 
   function loginErpAsAnotherUser(organizationUUID: string) {
     const account = accounts.find(
@@ -45,8 +70,13 @@ export function Header({ userId, userName, logout }: HeaderProps) {
     if (!account) {
       return;
     }
-
-    setErpUserInfo(account.email, account.userName, account.organizationUUID);
+    startTransition(() => {
+      const formData = new FormData();
+      formData.append('userId', account.email);
+      formData.append('userName', account.userName);
+      formData.append('organizationUUID', account.organizationUUID);
+      updateErpUserInfo(formData);
+    });
   }
 
   return (
@@ -74,29 +104,35 @@ export function Header({ userId, userName, logout }: HeaderProps) {
               ),
             },
           }}
-          onChange={(e) => setKeyword(e.target.value)}
+          onChange={(e) => {
+            debouncedFn(e.target.value);
+          }}
+          defaultValue={searchKeyword}
         />
       }
       {userId ? (
-        <Button
-          variant="outlined"
-          size="small"
-          color="primary"
-          className="normal-case"
-          onClick={() => {
-            void navigate('/erp');
-          }}
-        >
-          {erpUserInfo ? erpUserInfo.userName : userName}
-        </Button>
+        <Link href="/erp" target="_blank">
+          <Button
+            component="span"
+            variant="outlined"
+            loading={pending}
+            size="small"
+            color="primary"
+            className="normal-case"
+          >
+            {userName}
+          </Button>
+        </Link>
       ) : null}
       {userId && process.env.NODE_ENV === 'development' ? (
         <Select
           className="w-30"
           variant="standard"
           size="small"
+          value={erpOrganizationUUID}
           onChange={(e) => {
-            loginErpAsAnotherUser(e.target.value as string);
+            setErpOrganizationUUID(e.target.value);
+            loginErpAsAnotherUser(e.target.value);
           }}
         >
           {accounts.map((account) => (
@@ -113,7 +149,7 @@ export function Header({ userId, userName, logout }: HeaderProps) {
           color="primary"
           className="normal-case"
           onClick={() => {
-            logout?.();
+            startTransition(() => logoutAction());
           }}
         >
           登出

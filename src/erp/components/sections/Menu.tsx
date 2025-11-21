@@ -1,16 +1,19 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import { Link, useMatch, useNavigate } from 'react-router';
 
 export function Menu() {
-  const navigate = useNavigate();
-  const urlMatch = useMatch('/erp/:secondSegment/*');
-  const secondSegment = urlMatch?.params.secondSegment || '';
+  const router = useRouter();
+  const path = usePathname();
+  const secondSegment = path?.split('/')[2] || '';
 
   useEffect(() => {
     if (!secondSegment) {
-      void navigate('/erp/product-management');
+      void router.replace('/erp/product-management');
     }
-  }, [navigate, secondSegment]);
+  }, [router, secondSegment]);
 
   return (
     <section
@@ -21,13 +24,13 @@ export function Menu() {
         <span>管理介面</span>
       </h2>
       <Link
-        to="/erp/quotation-list"
+        href="/erp/quotation-list"
         className="cursor-pointer rounded-lg border border-gray-400 px-8 py-2 text-xl tracking-widest group-[[data-second-segment='quotation-list']]:border-0 group-[[data-second-segment='quotation-list']]:bg-cornflower-blue hover:bg-gray-200 hover:text-black"
       >
         報價請求單
       </Link>
       <Link
-        to="/erp/product-management"
+        href="/erp/product-management"
         className="cursor-pointer rounded-lg border border-gray-400 px-8 py-2 text-xl tracking-widest group-[[data-second-segment='product-management']]:border-0 group-[[data-second-segment='product-management']]:bg-cornflower-blue hover:bg-gray-200 hover:text-black"
       >
         產品管理

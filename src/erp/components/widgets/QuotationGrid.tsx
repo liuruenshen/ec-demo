@@ -1,25 +1,24 @@
+'use client';
+
 import { SingleClickEditingGrid } from '@/components/ui/SingleClickEditingGrid';
-import { getProductsMap } from '@/model/products';
-import { getRequestOfQuotations } from '@/model/quotations';
-import { LoginOutletContext } from '@/storefront/types/loginOutletContext';
+import { Product } from '@/storefront/types/product';
 import { QuotationDetail } from '@/storefront/types/quotation';
 import ReplyIcon from '@mui/icons-material/Reply';
 import { GridActionsCellItem, GridColDef } from '@mui/x-data-grid';
+import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
-import { Outlet, useNavigate, useOutletContext } from 'react-router';
 
-export function QuotationGrid() {
-  const loginContext = useOutletContext<LoginOutletContext>();
-  const quotationItems = useMemo(
-    () =>
-      getRequestOfQuotations({
-        supplierUUID: loginContext.organizationUUID ?? '',
-      }),
-    [loginContext.organizationUUID],
-  );
-  const productsMap = useMemo(() => getProductsMap(), []);
+interface QuotationGridProps {
+  organizationUUID: string;
+  quotationItems: QuotationDetail[];
+  productsMap: Record<string, Product>;
+}
 
-  const navigate = useNavigate();
+export function QuotationGrid({
+  quotationItems,
+  productsMap,
+}: QuotationGridProps) {
+  const router = useRouter();
 
   const columns: GridColDef<QuotationDetail>[] = useMemo(() => {
     return [
@@ -50,7 +49,7 @@ export function QuotationGrid() {
                 alt="Product"
                 className="w-50 cursor-pointer rounded-xl"
                 onClick={() => {
-                  void navigate(
+                  void router.push(
                     `/erp/quotation-list/show-product/${params.row.quotationUUID}`,
                   );
                 }}
@@ -72,7 +71,7 @@ export function QuotationGrid() {
             <div
               className="flex h-full w-full cursor-pointer flex-row px-2 py-4"
               onClick={() => {
-                void navigate(
+                void router.push(
                   `/erp/quotation-list/show-quotation/${params.row.quotationUUID}`,
                 );
               }}
@@ -97,7 +96,7 @@ export function QuotationGrid() {
             <div
               className="flex h-full w-full cursor-pointer flex-row px-2 py-4"
               onClick={() => {
-                void navigate(
+                void router.push(
                   `/erp/quotation-list/show-quotation/${params.row.quotationUUID}`,
                 );
               }}
@@ -122,7 +121,7 @@ export function QuotationGrid() {
             <div
               className="flex h-full w-full cursor-pointer flex-row px-2 py-4"
               onClick={() => {
-                void navigate(
+                void router.push(
                   `/erp/quotation-list/show-quotation/${params.row.quotationUUID}`,
                 );
               }}
@@ -151,7 +150,7 @@ export function QuotationGrid() {
             <div
               className="flex h-full w-full cursor-pointer flex-row px-2 py-4"
               onClick={() => {
-                void navigate(
+                void router.push(
                   `/erp/quotation-list/show-quotation/${params.row.quotationUUID}?last-buyer-reply=true`,
                 );
               }}
@@ -176,7 +175,7 @@ export function QuotationGrid() {
               showInMenu={false}
               icon={<ReplyIcon />}
               onClick={() => {
-                void navigate(
+                void router.push(
                   `/erp/quotation-list/show-quotation/${params.row.quotationUUID}?goto-reply-message-input=true`,
                 );
               }}
@@ -185,7 +184,7 @@ export function QuotationGrid() {
         },
       },
     ];
-  }, [productsMap, navigate]);
+  }, [productsMap, router]);
 
   return (
     <>
@@ -195,7 +194,6 @@ export function QuotationGrid() {
         columns={columns}
         getRowId={(param) => param.quotationUUID}
       />
-      <Outlet context={loginContext} />
     </>
   );
 }

@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { productContext, ProductContextType } from '../context/product';
 
@@ -16,6 +18,7 @@ export function ProductProvider({ children }: { children: React.ReactNode }) {
   });
 
   useEffect(() => {
+    // eslint-disable-next-line
     setContext({
       keyword,
       sortBy,

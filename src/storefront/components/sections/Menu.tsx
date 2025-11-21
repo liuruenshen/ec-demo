@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import Link from 'next/link';
 
 interface LinkProps {
   children: React.ReactNode;
@@ -9,7 +9,7 @@ function LinkBlock({ children, to }: LinkProps) {
   return (
     <Link
       className="cursor-pointer rounded-md px-2 py-1 hover:underline"
-      to={to}
+      href={to}
     >
       {children}
     </Link>
