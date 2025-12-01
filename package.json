@@ -22,7 +22,7 @@
     "test:unit-once": "vitest --run --coverage",
     "test:e2e": "playwright test",
     "test": "pnpm run test:unit-once && pnpm run test:e2e && pnpm run test:merge",
-    "lint:eslint": "pnpm exec eslint src __tests__ e2e --max-warnings=10 --format=stylish",
+    "lint:eslint": "pnpm exec eslint src e2e --max-warnings=10 --format=stylish",
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:prettier": "prettier -c .",
     "lint": "pnpm run lint:eslint && pnpm run lint:css && pnpm run lint:prettier"

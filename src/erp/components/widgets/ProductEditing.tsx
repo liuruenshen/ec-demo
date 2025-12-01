@@ -62,7 +62,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
   const [imageFiles, setImageFiles] = useState<File[]>([]);
 
   const [isPending, startTransition] = useTransition();
-  const [state, updateProduct] = useActionState(updateProductAction, null);
+  const [_state, updateProduct] = useActionState(updateProductAction, null);
 
   const [editingProduct, setEditingProduct] = useState<EditingProduct>({
     ...product,
@@ -143,7 +143,11 @@ export function ProductEditing({ product }: ProductEditingProps) {
               htmlInput: { accept: 'image/*', multiple: true },
             }}
             onChange={(e) => {
-              setImageFiles(Array.from(e.target.files || []));
+              setImageFiles(
+                Array.from(
+                  (e as React.ChangeEvent<HTMLInputElement>).target.files || [],
+                ),
+              );
             }}
           ></TextField>
         </div>

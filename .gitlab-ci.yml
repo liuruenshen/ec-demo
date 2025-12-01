@@ -1,0 +1,103 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      when: always
+
+variables:
+  CI: 'true'
+  GIT_DEPTH: '20'
+  PRIVATE_REG: ${REGISTRY_HOST}
+  DOCKER_IMG_NAME: daily-report
+  DOCKER_TAG: ${CI_COMMIT_SHORT_SHA}
+  # https://forum.gitlab.com/t/authenticating-to-gitlab-docker-registry-before-starting-the-ci-job/26692
+  # https://docs.gitlab.com/ci/docker/authenticate_registry/
+  DOCKER_AUTH_CONFIG: ${REGISTRY_LOGIN}
+
+stages:
+  - build-test-image
+  - test
+  - deploy
+
+build-test-image:
+  stage: build-test-image
+  interruptible: true
+  image:
+    name: ${PRIVATE_REG}/node-docker-28.3.3:24.5.0
+  tags:
+    - project
+  before_script:
+    - npm install --global corepack@latest
+    - corepack enable
+    - corepack prepare pnpm --activate
+    - pnpm --version
+    - pnpm config set store-dir .pnpm-store
+  script:
+    - pnpm install --frozen-lockfile
+    - PLAYWRIGHT_VERSION=$(npx playwright --version | cut -d ' ' -f2)
+    - echo "PLAYWRIGHT_VERSION=$PLAYWRIGHT_VERSION"
+    - PLAYWRIGHT_DOCKER_IMG=$(docker image ls playwright-docker:"${PLAYWRIGHT_VERSION}" -q)
+    - echo "PLAYWRIGHT_DOCKER_IMG=$PLAYWRIGHT_DOCKER_IMG"
+    - PLAYWRIGHT_DOCKER_IMG_NAME="${PRIVATE_REG}/playwright-docker:${PLAYWRIGHT_VERSION}"
+    - echo "PLAYWRIGHT_DOCKER_IMG_NAME=$PLAYWRIGHT_DOCKER_IMG_NAME"
+    - if ! docker pull "${PLAYWRIGHT_DOCKER_IMG_NAME}"; then docker build -t "${PLAYWRIGHT_DOCKER_IMG_NAME}" -f ./dev/Dockerfile.playwright-docker .; docker push "${PLAYWRIGHT_DOCKER_IMG_NAME}"; docker image rm "${PLAYWRIGHT_DOCKER_IMG_NAME}"; fi;
+    - echo "PLAYWRIGHT_DOCKER_IMG_NAME=$PLAYWRIGHT_DOCKER_IMG_NAME" > out.env
+  artifacts:
+    reports:
+      dotenv: out.env
+
+test:
+  stage: test
+  image:
+    name: $PLAYWRIGHT_DOCKER_IMG_NAME
+  before_script:
+    - npm install --global corepack@latest
+    - corepack enable
+    - corepack prepare pnpm --activate
+    - pnpm --version
+    - pnpm config set store-dir .pnpm-store
+  interruptible: true
+  artifacts:
+    paths:
+      - coverage/
+    expire_in: 1 hrs
+  tags:
+    - project
+  script:
+    # This enables task distribution via Nx Cloud
+    # Run this command as early as possible, before dependencies are installed
+    # Learn more at https://nx.dev/ci/reference/nx-cloud-cli#npx-nxcloud-startcirun
+    # Uncomment this line to enable task distribution
+    # - npx nx start-ci-run --distribute-on="3 linux-medium-js" --stop-agents-after="e2e-ci"
+
+    - pnpm install --frozen-lockfile
+    - pnpm run lint
+
+deploy:
+  stage: deploy
+  interruptible: true
+  image:
+    name: ${PRIVATE_REG}/node-docker-28.3.3:24.5.0
+  before_script:
+    - npm install --global corepack@latest
+    - corepack enable
+    - corepack prepare pnpm --activate
+    - pnpm --version
+    - pnpm config set store-dir .pnpm-store
+  tags:
+    - project
+  # https://docs.gitlab.com/ci/docker/using_docker_build/#use-docker-in-docker
+  script:
+    - pnpm install --frozen-lockfile
+    # If you encounter issues described as the following question on StackOverflow
+    # https://stackoverflow.com/questions/75899544/nx-on-gitlab-ci-sometimes-uses-wrong-commit-ref
+    # You may need to change GIT_DEPTH
+    - REPO_IMAGE_NAME="${PRIVATE_REG}/${DOCKER_IMG_NAME}:${DOCKER_TAG}"
+    - REPO_IMAGE_LATEST_NAME="${PRIVATE_REG}/${DOCKER_IMG_NAME}:latest"
+    - docker build -t "${REPO_IMAGE_NAME}" -t "${REPO_IMAGE_LATEST_NAME}" -f ./dev/Dockerfile .
+    - docker push "${REPO_IMAGE_NAME}"
+    - docker push "${REPO_IMAGE_LATEST_NAME}"
+    - docker image rm "${REPO_IMAGE_NAME}"
+  # Enable this if one day our Gitlab is a premium version: https://docs.gitlab.com/ci/pipelines/merged_results_pipelines/
+  #rules:
+  #  - if: $CI_MERGE_REQUEST_EVENT_TYPE == 'merged_result' && ( $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'main' || $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'dev' )
+  #    when: on_success

@@ -55,7 +55,6 @@ export function Login() {
   useEffect(() => {
     if (!state) return;
     if (state.success && isError) {
-      // eslint-disable-next-line
       setIsError(false);
     } else if (!state.success && !isError) {
       setIsError(true);

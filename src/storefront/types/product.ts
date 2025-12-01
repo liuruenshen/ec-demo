@@ -9,7 +9,7 @@ export interface Product {
   dimension: string;
   supplierName: string;
   manufacturingDate?: string;
-  shippingMethods: ShippingMethod[] | ShippingMethod;
+  shippingMethods: ShippingMethod[];
   url: string;
   images: string[];
   category: string;
