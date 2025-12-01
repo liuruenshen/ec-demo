@@ -15,7 +15,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve@latest ./build",
+    "start": "next start",
+    "start-standalone": "node build/standalone/server.js",
     "preview": "pnpm run build && vite preview",
     "test:merge": "node --experimental-strip-types ./dev/merge-coverage.ts",
     "test:unit": "vitest --coverage",
