@@ -4,6 +4,7 @@ import {
   getLoginTokenFromCookie,
 } from '@/model/authentication';
 import { Product } from '@/storefront/types/product';
+import { encodeUrl } from '@/utils/urlEncoder';
 import { redirect } from 'next/navigation';
 
 export default async function HeaderProductManagementNew() {
@@ -11,9 +12,8 @@ export default async function HeaderProductManagementNew() {
   const authData = await getAuthenticationInfo(loginToken);
 
   if (!authData) {
-    redirect('/storefront/login');
-
-    return null;
+    const url = encodeUrl(['/erp/product-management/new']);
+    redirect(`/storefront/login?redirect=${url}`);
   }
 
   const product: Product = {

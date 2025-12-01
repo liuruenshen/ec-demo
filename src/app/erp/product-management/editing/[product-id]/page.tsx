@@ -4,6 +4,7 @@ import {
   getLoginTokenFromCookie,
 } from '@/model/authentication';
 import { getProduct } from '@/model/products';
+import { encodeUrl } from '@/utils/urlEncoder';
 import { redirect } from 'next/navigation';
 
 interface ProductEditingPageProps {
@@ -19,7 +20,8 @@ export default async function PageProductEditing({
   const { 'product-id': productId } = await params;
 
   if (!authData) {
-    redirect('/storefront/login');
+    const url = encodeUrl([`/erp/product-management/editing/${productId}`]);
+    redirect(`/storefront/login?redirect=${url}`);
   }
 
   const product = getProduct(productId);

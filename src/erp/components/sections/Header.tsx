@@ -2,7 +2,6 @@ import {
   getAuthenticationInfo,
   getLoginTokenFromCookie,
 } from '@/model/authentication';
-import { redirect } from 'next/navigation';
 
 export interface HeaderProps {
   children: React.ReactNode;
@@ -13,7 +12,7 @@ export async function Header({ children }: HeaderProps) {
   const authData = await getAuthenticationInfo(loginToken);
 
   if (!authData) {
-    redirect('/storefront/login');
+    return null;
   }
 
   return (

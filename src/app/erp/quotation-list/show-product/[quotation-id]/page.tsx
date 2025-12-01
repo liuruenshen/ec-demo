@@ -5,6 +5,7 @@ import {
 } from '@/model/authentication';
 import { getProduct } from '@/model/products';
 import { getQuotationByUUID } from '@/model/quotations';
+import { encodeUrl } from '@/utils/urlEncoder';
 import { redirect } from 'next/navigation';
 
 interface PageShowProductProps {
@@ -19,7 +20,8 @@ export default async function PageShowProduct({
   const authData = await getAuthenticationInfo(loginToken);
 
   if (!authData) {
-    redirect('/storefront/login');
+    const url = encodeUrl([`/erp/quotation-list/show-product/${quotationId}`]);
+    redirect(`/storefront/login?redirect=${url}`);
   }
 
   const quotation = await getQuotationByUUID(quotationId);

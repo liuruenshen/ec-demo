@@ -5,6 +5,7 @@ import {
 } from '@/model/authentication';
 import { getProductsMap } from '@/model/products';
 import { getRequestOfQuotations } from '@/model/quotations';
+import { encodeUrl } from '@/utils/urlEncoder';
 import { redirect } from 'next/dist/client/components/navigation';
 
 export default async function QuotationList() {
@@ -13,7 +14,8 @@ export default async function QuotationList() {
   const productsMap = getProductsMap();
 
   if (!authData) {
-    redirect('/storefront/login');
+    const url = encodeUrl(['/erp/quotation-list']);
+    redirect(`/storefront/login?redirect=${url}`);
   }
   const quotations =
     (await getRequestOfQuotations({
