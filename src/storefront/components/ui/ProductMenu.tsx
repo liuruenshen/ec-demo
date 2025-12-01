@@ -46,10 +46,12 @@ export function ProductMenu({ categories }: ProductMenuProps) {
   searchRef.current = search;
 
   function getCategoryLink(category: string) {
-    const params = new URLSearchParams(searchParams ?? undefined);
-    if (category) {
+    let params = new URLSearchParams(searchParams ?? undefined);
+    if (selectedCategory && category !== selectedCategory) {
+      params = new URLSearchParams();
       params.set('category', encodeURIComponent(category));
     }
+
     return `${path}?${params.toString()}`;
   }
 
@@ -63,15 +65,17 @@ export function ProductMenu({ categories }: ProductMenuProps) {
       className="sticky top-34 flex w-full flex-col items-center justify-center gap-1 rounded-md border border-gray-300 p-2"
     >
       <h2 className="w-full pt-5 text-center text-base">產品類別</h2>
-      <ul className="w-full border-b border-amber-300 px-4 pt-3 pb-5 text-center font-semibold">
+      <ul className="flex w-full flex-col gap-4 border-b border-amber-300 px-4 pt-3 pb-5 text-center font-semibold">
         {[...categories].map((category) => (
-          <li
-            className={`rounded-md bg-gray-100 py-3 hover:bg-amber-100 ${
-              category === selectedCategory ? 'bg-orange-200' : ''
-            }`}
-            key={`category-${category}`}
-          >
-            <Link href={getCategoryLink(category)}>{category}</Link>
+          <li key={`category-${category}`} className="flex w-full">
+            <Link
+              className={`w-full rounded-md bg-gray-100 py-3 hover:bg-amber-100 ${
+                category === selectedCategory ? 'bg-orange-200' : ''
+              }`}
+              href={getCategoryLink(category)}
+            >
+              {category}
+            </Link>
           </li>
         ))}
       </ul>

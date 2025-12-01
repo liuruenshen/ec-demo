@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   typescript: {
     tsconfigPath: 'tsconfig.app.json', // Specifies the path to the TypeScript configuration file
   },
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '5mb',
+    },
+  },
 };
 
 export default nextConfig;

@@ -3,8 +3,10 @@ import { Menu } from '@/erp/components/sections/Menu';
 
 export default function LayoutErpMain({
   children,
+  header,
 }: {
   children: React.ReactNode;
+  header: React.ReactNode;
 }) {
   return (
     <main className="grid h-full w-full grid-cols-[auto_1fr] grid-rows-[auto_1fr]">
@@ -13,7 +15,7 @@ export default function LayoutErpMain({
         <div className="absolute right-0 bottom-0 left-0 z-10 h-[calc(280px*1.6)] [background:linear-gradient(180deg,var(--color-metallic-blue)_5%,transparent)]"></div>
       </nav>
       <header className="relative h-15 w-full bg-liberty bg-cover bg-center bg-repeat-x text-white">
-        <Header />
+        <Header>{header}</Header>
       </header>
       <section className="relative h-full w-full bg-neutral-300 p-7">
         <div className="h-full w-full overflow-hidden rounded-xl bg-neutral-200">

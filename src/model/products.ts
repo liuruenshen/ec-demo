@@ -1,4 +1,6 @@
 import { Product } from '@/storefront/types/product';
+import { getExtension } from '@/utils/getExtension';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +15,26 @@ const PRODUCTS_PATH = path.resolve(
   'products.json',
 );
 const readFileAsync = promisify(fs.readFile);
+const writeFileAsync = promisify(fs.writeFile);
+
+const IMAGES_PATH = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../',
+  'public',
+  'data',
+);
+
+const IMAGES_PUBLIC_PATH = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../',
+  'public',
+);
+
+const Products: Product[] = await loadProducts();
+
+export function resolveImgPublicPath(imgPath: string) {
+  return imgPath.replace(IMAGES_PUBLIC_PATH, '');
+}
 
 async function loadProducts() {
   const productsData = await readFileAsync(PRODUCTS_PATH, 'utf8');
@@ -22,6 +44,48 @@ async function loadProducts() {
 export function getProduct(productId: string): Product | undefined {
   const product = Products.find((item) => item.productUUID === productId);
   return product;
+}
+
+export async function upsertProduct(updatedProduct: Product) {
+  const index = Products.findIndex(
+    (item) => item.productUUID === updatedProduct.productUUID,
+  );
+
+  let newProduct = false;
+  if (index !== -1) {
+    Products[index] = updatedProduct;
+    await writeFileAsync(
+      PRODUCTS_PATH,
+      JSON.stringify(Products, null, 2),
+      'utf8',
+    );
+  } else {
+    Products.push(updatedProduct);
+    await writeFileAsync(
+      PRODUCTS_PATH,
+      JSON.stringify(Products, null, 2),
+      'utf8',
+    );
+    newProduct = true;
+  }
+
+  void loadProducts();
+
+  return { newProduct };
+}
+
+export function storeImages(images: File[]) {
+  const imagePaths = images.map(async (image) => {
+    const imagePath = path.resolve(
+      IMAGES_PATH,
+      `img-${crypto.randomUUID()}.${getExtension(image.name)}`,
+    );
+    const buffer = await image.arrayBuffer();
+    fs.writeFileSync(imagePath, Buffer.from(buffer));
+    return imagePath;
+  });
+
+  return Promise.all(imagePaths);
 }
 
 export function getProductsBySupplier(supplierId: string) {
@@ -96,7 +160,9 @@ export function getProductChunks({
 }
 
 export function getCategories() {
+  console.log(
+    '🚀 ~ getCategories ~ new Set(Products.map((item) => item.category)):',
+    new Set(Products.map((item) => item.category)),
+  );
   return new Set(Products.map((item) => item.category));
 }
-
-const Products: Product[] = await loadProducts();

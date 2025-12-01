@@ -1,6 +1,7 @@
 import { Product } from '@/storefront/types/product';
 import { camelCaseToTitle } from '@/utils/camelCaseToTitle';
 import Paper from '@mui/material/Paper';
+import Link from 'next/link';
 import { Fragment } from 'react/jsx-runtime';
 
 interface ProductCardProps {
@@ -20,6 +21,7 @@ function ProductCard({
   dimension,
   weight,
   characteristics,
+  productId,
 }: ProductCardProps) {
   const entries = Object.entries(characteristics || {}).map(([key, value]) => (
     <Fragment key={key}>
@@ -33,21 +35,23 @@ function ProductCard({
   ));
 
   return (
-    <Paper className="flex h-full flex-row items-start gap-2 p-3 hover:cursor-pointer hover:outline-2 hover:outline-amber-200">
-      <img className="max-h-75 w-full max-w-75 min-w-40" src={imgUrl}></img>
-      <div className="flex h-full flex-1 flex-col items-start justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <div className="text-lg font-bold">{productName}</div>
-          <div className="text-base font-semibold">{manufacturer}</div>
-          <div className="text-sm font-semibold">
-            {dimension} | {weight}
+    <Link href={`/erp/product-management/editing/${productId}`}>
+      <Paper className="flex h-full flex-row items-start gap-2 p-3 hover:cursor-pointer hover:outline-2 hover:outline-amber-200">
+        <img className="max-h-75 w-full max-w-75 min-w-40" src={imgUrl}></img>
+        <div className="flex h-full flex-1 flex-col items-start justify-between gap-3">
+          <div className="flex flex-col gap-1">
+            <div className="text-lg font-bold">{productName}</div>
+            <div className="text-base font-semibold">{manufacturer}</div>
+            <div className="text-sm font-semibold">
+              {dimension} | {weight}
+            </div>
+          </div>
+          <div className="grid w-full grid-cols-[auto_auto] gap-x-2 gap-y-2 font-semibold">
+            {entries}
           </div>
         </div>
-        <div className="grid w-full grid-cols-[auto_auto] gap-x-2 gap-y-2 font-semibold">
-          {entries}
-        </div>
-      </div>
-    </Paper>
+      </Paper>
+    </Link>
   );
 }
 
@@ -60,6 +64,7 @@ export function ProductsGrid({
   products,
   organizationUUID,
 }: ProductsGridProps) {
+  console.log('🚀 ~ ProductsGrid ~ products:', products);
   if (!organizationUUID) {
     return <div>無法取得產品資料</div>;
   }
