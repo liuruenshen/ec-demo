@@ -89,6 +89,7 @@
     "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-tailwindcss": "^0.7.1",
     "react-refresh": "^0.10.0",
+    "serve": "14.2.5",
     "sonarqube-scanner": "^4.3.0",
     "stylelint": "^16.23.1",
     "stylelint-config-standard": "^39.0.0",

@@ -12,6 +12,6 @@ RUN npm install --global corepack@latest && \
   corepack prepare pnpm --activate && \
   pnpm --version
 
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile && pnpm run build
 
-CMD ["pnpm", "run", "dev"]
+CMD ["pnpm", "run", "start"]
