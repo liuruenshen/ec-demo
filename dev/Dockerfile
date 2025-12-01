@@ -2,6 +2,7 @@ FROM node:24-alpine AS base
 
 WORKDIR /workspace
 ENV NODE_ENV=production
+ENV CI=true
 
 COPY . /workspace
 

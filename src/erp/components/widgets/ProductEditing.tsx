@@ -262,8 +262,14 @@ export function ProductEditing({ product }: ProductEditingProps) {
           onChange={(e) => handleInputChange('currency', e.target.value)}
         />
       </div>
-      <div className="col-span-2 flex gap-2 rounded-md bg-gray-200 p-6">
+      <div className="col-span-2 flex [transform:translate(0_0)] gap-2 rounded-md bg-gray-200 p-6">
         <TextField
+          slotProps={{
+            inputLabel: {
+              className: '![transform:translate(0,-10px)_scale(0.75)]',
+            },
+          }}
+          placeholder=""
           label="製造日期"
           type="date"
           variant="standard"
