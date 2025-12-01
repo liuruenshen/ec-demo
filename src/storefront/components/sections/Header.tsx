@@ -124,7 +124,7 @@ export function Header({ userId, userName }: HeaderProps) {
           </Button>
         </Link>
       ) : null}
-      {userId && process.env.NODE_ENV === 'development' ? (
+      {userId ? (
         <Select
           className="w-30"
           variant="standard"
