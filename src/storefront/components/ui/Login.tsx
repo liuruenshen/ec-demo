@@ -19,8 +19,8 @@ async function sleep(ms: number) {
  * No validation logic.
  */
 export function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('admin@babybox.com.tw');
+  const [password, setPassword] = useState('1qaz2wsx3edc');
   const [isError, setIsError] = useState(false);
   const [state, formAction, pending] = useActionState(authenticateUser, null);
   const searchParams = useSearchParams();
