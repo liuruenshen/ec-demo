@@ -23,6 +23,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
 import { useActionState, useState, useTransition } from 'react';
+import { SnackAlert } from '../ui/SnackAlert';
 
 interface ProductEditingProps {
   product: Product;
@@ -65,6 +66,8 @@ export function ProductEditing({ product }: ProductEditingProps) {
 
   const [isPending, startTransition] = useTransition();
   const [_state, updateProduct] = useActionState(updateProductAction, null);
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const [snackbarMessage, setSnackbarMessage] = useState('');
 
   const [editingProduct, setEditingProduct] = useState<EditingProduct>({
     ...product,
@@ -190,7 +193,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
         <TextField
           required
           type="number"
-          label="產品:長"
+          label="產品:高"
           variant="standard"
           fullWidth
           value={editingProduct.height}
@@ -354,6 +357,25 @@ export function ProductEditing({ product }: ProductEditingProps) {
           <Button
             variant="contained"
             onClick={() => {
+              if (newCharacteristicFieldName.trim() === '') {
+                setSnackbarMessage('屬性欄位名稱不能為空');
+                setSnackbarOpen(true);
+                return;
+              }
+
+              if (
+                Object.hasOwnProperty.call(
+                  editingProduct.characteristics,
+                  newCharacteristicFieldName,
+                )
+              ) {
+                setSnackbarMessage(
+                  '屬性欄位名稱已存在, 請使用其他名稱或刪除後再新增',
+                );
+                setSnackbarOpen(true);
+                return;
+              }
+
               handleInputChange('characteristics', {
                 ...editingProduct.characteristics,
                 [newCharacteristicFieldName]: createProductCharacteristicValue(
@@ -361,6 +383,8 @@ export function ProductEditing({ product }: ProductEditingProps) {
                   newCharacteristicFieldType,
                 ),
               });
+
+              setNewCharacteristicFieldName('');
             }}
           >
             新增屬性欄位
@@ -527,6 +551,11 @@ export function ProductEditing({ product }: ProductEditingProps) {
           更新產品資訊
         </Button>
       </div>
+      <SnackAlert
+        open={snackbarOpen}
+        setOpen={setSnackbarOpen}
+        message={snackbarMessage}
+      />
     </form>
   );
 }
