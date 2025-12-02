@@ -14,9 +14,7 @@ RUN npm install --global corepack@latest && \
 
 RUN pnpm install --frozen-lockfile && \
   pnpm run build && \
-  cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/ && \
-  mkdir -p /app/src/data && \
-  mkdir -p /app/public/data
+  cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/
 
 FROM node:24-alpine AS final
 

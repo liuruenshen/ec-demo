@@ -12,6 +12,13 @@ const ACCOUNT_FILE_PATH = path.resolve(
 
 const readFileAsync = promisify(fs.readFile);
 
+function init() {
+  if (!fs.existsSync(ACCOUNT_FILE_PATH)) {
+    fs.mkdirSync(path.dirname(ACCOUNT_FILE_PATH), { recursive: true });
+    fs.writeFileSync(ACCOUNT_FILE_PATH, JSON.stringify([], null, 2), 'utf8');
+  }
+}
+
 export async function loadAccounts() {
   try {
     const accounts = await readFileAsync(ACCOUNT_FILE_PATH, 'utf8');
@@ -20,3 +27,5 @@ export async function loadAccounts() {
     return [] as Account[];
   }
 }
+
+init();

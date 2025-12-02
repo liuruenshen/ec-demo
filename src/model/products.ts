@@ -177,3 +177,12 @@ export function getProductChunks({
 export function getCategories() {
   return new Set(Products.map((item) => item.category));
 }
+
+function init() {
+  if (!fs.existsSync(PRODUCTS_PATH)) {
+    fs.mkdirSync(path.dirname(PRODUCTS_PATH), { recursive: true });
+    fs.writeFileSync(PRODUCTS_PATH, JSON.stringify([], null, 2), 'utf8');
+  }
+}
+
+init();

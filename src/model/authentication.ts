@@ -29,6 +29,7 @@ const AUTH_FILE_PATH = path.resolve(
 
 function init() {
   if (!fs.existsSync(AUTH_FILE_PATH)) {
+    fs.mkdirSync(path.dirname(AUTH_FILE_PATH), { recursive: true });
     fs.writeFileSync(AUTH_FILE_PATH, JSON.stringify([], null, 2), 'utf8');
   }
 }

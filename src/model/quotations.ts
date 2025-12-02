@@ -88,3 +88,12 @@ export async function saveQuotationMessage(
   await saveQuotation(newQuotation);
   return newQuotation;
 }
+
+function init() {
+  if (!fs.existsSync(QUOTATION_PATHS)) {
+    fs.mkdirSync(path.dirname(QUOTATION_PATHS), { recursive: true });
+    fs.writeFileSync(QUOTATION_PATHS, JSON.stringify([], null, 2), 'utf8');
+  }
+}
+
+init();
