@@ -47,7 +47,10 @@ export function ProductMenu({ categories }: ProductMenuProps) {
 
   function getCategoryLink(category: string) {
     let params = new URLSearchParams(searchParams ?? undefined);
-    if (selectedCategory && category !== selectedCategory) {
+    if (
+      (selectedCategory && category !== selectedCategory) ||
+      !selectedCategory
+    ) {
       params = new URLSearchParams();
       params.set('category', encodeURIComponent(category));
     }
