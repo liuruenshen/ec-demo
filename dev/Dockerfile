@@ -23,4 +23,6 @@ WORKDIR /app
 COPY --from=base /workspace/.next/standalone /app
 COPY --from=base /workspace/src/data /app/src/data
 
+VOLUME /app/src /app/public
+
 CMD ["node", "/app/server.js"]
