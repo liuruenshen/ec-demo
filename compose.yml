@@ -1,0 +1,12 @@
+services:
+  app:
+    image: reg.babybox.ai/biznet-demo:latest
+    ports:
+      - 80:3000
+    volumes:
+      - biz-net-demo-src:/app/src
+      - biz-net-demo-public:/app/public
+
+volumes:
+  biz-net-demo-src:
+  biz-net-demo-public:
