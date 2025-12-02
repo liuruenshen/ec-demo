@@ -171,9 +171,5 @@ export function getProductChunks({
 }
 
 export function getCategories() {
-  console.log(
-    '🚀 ~ getCategories ~ new Set(Products.map((item) => item.category)):',
-    new Set(Products.map((item) => item.category)),
-  );
   return new Set(Products.map((item) => item.category));
 }

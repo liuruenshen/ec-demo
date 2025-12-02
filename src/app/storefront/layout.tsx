@@ -1,3 +1,4 @@
+import { loadAccounts } from '@/model/accounts';
 import { getAuthenticationInfo } from '@/model/authentication';
 import { Header } from '@/storefront/components/sections/Header';
 import { Menu } from '@/storefront/components/sections/Menu';
@@ -12,6 +13,7 @@ export default async function LayoutStoreFrontMain({
   const loginToken = cookieStore.get('loginToken')?.value ?? -1;
 
   const info = await getAuthenticationInfo(Number(loginToken));
+  const accounts = await loadAccounts();
 
   return (
     <main className="relative m-0 grid w-full grid-cols-1 grid-rows-[repeat(2,min-content)_1fr_min-content] gap-0 p-0">
@@ -20,6 +22,7 @@ export default async function LayoutStoreFrontMain({
           <Header
             userId={info?.userId ?? null}
             userName={info?.erpUserInfo?.userName ?? info?.userName ?? null}
+            accounts={accounts}
           />
         </header>
         <nav className="bg-sky-900 px-4 text-white">

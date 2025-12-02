@@ -1,8 +1,8 @@
 'use client';
 
 import { logout, updateErpUserInfoAction } from '@/actions/authentication';
-import accounts from '@/data/accounts.json';
 import { useDebounce } from '@/storefront/hooks/useDebounce';
+import { Account } from '@/storefront/types/accounts';
 import SearchIcon from '@mui/icons-material/Search';
 import Button from '@mui/material/Button';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -23,6 +23,7 @@ interface HeaderProps {
   userName: string | null;
   logout?: () => void;
   onSearch?: (keyword: string) => void;
+  accounts: Account[];
 }
 
 function LinkBlock({ children, to }: LinkProps) {
@@ -36,7 +37,7 @@ function LinkBlock({ children, to }: LinkProps) {
   );
 }
 
-export function Header({ userId, userName }: HeaderProps) {
+export function Header({ userId, userName, accounts }: HeaderProps) {
   const [erpOrganizationUUID, setErpOrganizationUUID] = useState<string>('');
   const [_state, logoutAction] = useActionState(logout, null);
   const [_sstate, updateErpUserInfo] = useActionState(

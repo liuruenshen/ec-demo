@@ -1,5 +1,6 @@
 'use server';
-import accounts from '@/data/accounts.json';
+
+import { loadAccounts } from '@/model/accounts';
 import {
   AuthenticationInfo,
   clearAuthenticationInfo,
@@ -22,6 +23,8 @@ export async function authenticateUser(
   _previousState: AuthenticationUserState,
   formData: FormData,
 ) {
+  const accounts = await loadAccounts();
+
   const loginInfo = accounts.find((info) => {
     return (
       info.email === formData.get('email') &&
