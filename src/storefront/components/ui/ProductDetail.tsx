@@ -117,24 +117,26 @@ export function ProductDetail({
           <div className="rounded-md bg-slate-100 p-5 text-base">產品參數</div>
           <div className="rounded-md bg-slate-200 p-5 text-xl font-bold">
             <div className="grid w-full grid-cols-[auto_1fr] gap-4">
-              {Object.entries(product.characteristics).map(([key, value]) => {
-                return (
-                  <Fragment key={key}>
-                    <div
-                      key={`${key}-label`}
-                      className="rounded-md bg-slate-50 px-4 py-3 font-medium"
-                    >
-                      {key}
-                    </div>
-                    <div
-                      key={`${key}-value`}
-                      className="rounded-md bg-slate-50 px-4 py-3"
-                    >
-                      {Array.isArray(value) ? value.join(',') : value}
-                    </div>
-                  </Fragment>
-                );
-              })}
+              {Object.entries(product.characteristics)
+                .sort(([keyA], [keyB]) => keyA.localeCompare(keyB))
+                .map(([key, value]) => {
+                  return (
+                    <Fragment key={key}>
+                      <div
+                        key={`${key}-label`}
+                        className="rounded-md bg-slate-50 px-4 py-3 font-medium"
+                      >
+                        {key}
+                      </div>
+                      <div
+                        key={`${key}-value`}
+                        className="rounded-md bg-slate-50 px-4 py-3"
+                      >
+                        {Array.isArray(value) ? value.join(',') : value}
+                      </div>
+                    </Fragment>
+                  );
+                })}
             </div>
           </div>
         </Paper>

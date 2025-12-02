@@ -23,16 +23,18 @@ function ProductCard({
   characteristics,
   productId,
 }: ProductCardProps) {
-  const entries = Object.entries(characteristics || {}).map(([key, value]) => (
-    <Fragment key={key}>
-      <div className="rounded-sm bg-gray-100 px-4 py-2 text-sm">
-        {camelCaseToTitle(key)}
-      </div>
-      <div className="rounded-sm bg-gray-200 px-4 py-2 text-sm">
-        {String(value)}
-      </div>
-    </Fragment>
-  ));
+  const entries = Object.entries(characteristics || {})
+    .sort(([keyA], [keyB]) => keyA.localeCompare(keyB))
+    .map(([key, value]) => (
+      <Fragment key={key}>
+        <div className="rounded-sm bg-gray-100 px-4 py-2 text-sm">
+          {camelCaseToTitle(key)}
+        </div>
+        <div className="rounded-sm bg-gray-200 px-4 py-2 text-sm">
+          {String(value)}
+        </div>
+      </Fragment>
+    ));
 
   return (
     <Link href={`/erp/product-management/editing/${productId}`}>
@@ -64,7 +66,6 @@ export function ProductsGrid({
   products,
   organizationUUID,
 }: ProductsGridProps) {
-  console.log('🚀 ~ ProductsGrid ~ products:', products);
   if (!organizationUUID) {
     return <div>無法取得產品資料</div>;
   }
