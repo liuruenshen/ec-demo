@@ -83,3 +83,6 @@ e2e-results/
 .next
 next-env.d.ts
 build
+
+src/data
+public/data
