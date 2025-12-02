@@ -20,7 +20,7 @@ export async function getQuotations() {
   try {
     return JSON.parse(quotations) as QuotationItems;
   } catch {
-    return [];
+    return [] as QuotationItems;
   }
 }
 

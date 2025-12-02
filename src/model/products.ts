@@ -48,8 +48,12 @@ export function resolveImgPublicPath(imgPath: string) {
 }
 
 async function loadProducts() {
-  const productsData = await readFileAsync(PRODUCTS_PATH, 'utf8');
-  return JSON.parse(productsData) as Product[];
+  try {
+    const productsData = await readFileAsync(PRODUCTS_PATH, 'utf8');
+    return JSON.parse(productsData) as Product[];
+  } catch {
+    return [] as Product[];
+  }
 }
 
 export function getProduct(productId: string): Product | undefined {

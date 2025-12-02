@@ -74,7 +74,7 @@ export async function getAuthenticationInfoList(): Promise<
     const data = await readFileAsync(AUTH_FILE_PATH, 'utf8');
     return JSON.parse(data) as AuthenticationInfo[];
   } catch {
-    return null;
+    return [] as AuthenticationInfo[];
   }
 }
 

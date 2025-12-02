@@ -13,6 +13,10 @@ const ACCOUNT_FILE_PATH = path.resolve(
 const readFileAsync = promisify(fs.readFile);
 
 export async function loadAccounts() {
-  const accounts = await readFileAsync(ACCOUNT_FILE_PATH, 'utf8');
-  return JSON.parse(accounts) as Account[];
+  try {
+    const accounts = await readFileAsync(ACCOUNT_FILE_PATH, 'utf8');
+    return JSON.parse(accounts) as Account[];
+  } catch {
+    return [] as Account[];
+  }
 }
