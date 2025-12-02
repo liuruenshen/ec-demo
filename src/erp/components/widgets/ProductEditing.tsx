@@ -1,9 +1,11 @@
 'use client';
 
 import { updateProductAction } from '@/actions/products';
+import { SHIPPING_METHODS } from '@/const/products';
 import {
   Product,
   ProductCharacteristicValue,
+  ShippingMethod,
 } from '@/storefront/types/product';
 import {
   createProductCharacteristicValue,
@@ -118,6 +120,10 @@ export function ProductEditing({ product }: ProductEditingProps) {
         for (const file of imageFiles) {
           formData.append('images', file);
         }
+        formData.append(
+          'shippingMethods',
+          JSON.stringify(editingProduct.shippingMethods),
+        );
 
         startTransition(() => {
           updateProduct(formData);
@@ -137,6 +143,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
         <div className="flex h-full flex-col items-center justify-start gap-4  p-4">
           <h2 className="text-lg tracking-wider">上傳新圖片</h2>
           <TextField
+            required
             type="file"
             id="product-images-list"
             slotProps={{
@@ -154,6 +161,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
       </div>
       <div className="col-span-2 flex gap-4 rounded-md bg-gray-200 p-6">
         <TextField
+          required
           label="產品名稱"
           variant="standard"
           fullWidth
@@ -163,6 +171,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
       </div>
       <div className="col-span-2 flex gap-2 rounded-md bg-gray-200 p-6">
         <TextField
+          required
           type="number"
           label="產品:長"
           variant="standard"
@@ -179,6 +188,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
           onChange={(e) => handleInputChange('width', Number(e.target.value))}
         />
         <TextField
+          required
           type="number"
           label="產品:長"
           variant="standard"
@@ -187,6 +197,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
           onChange={(e) => handleInputChange('height', Number(e.target.value))}
         />
         <TextField
+          required
           label="單位"
           variant="standard"
           fullWidth
@@ -196,6 +207,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
       </div>
       <div className="col-span-2 flex gap-2 rounded-md bg-gray-200 p-6">
         <TextField
+          required
           type="number"
           label="重量"
           variant="standard"
@@ -204,6 +216,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
           onChange={(e) => handleInputChange('weight', Number(e.target.value))}
         />
         <TextField
+          required
           label="單位"
           variant="standard"
           fullWidth
@@ -213,6 +226,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
       </div>
       <div className="col-span-2 flex gap-2 rounded-md bg-gray-200 p-6">
         <TextField
+          required
           label="供應商名稱"
           variant="standard"
           fullWidth
@@ -222,6 +236,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
       </div>
       <div className="col-span-2 flex gap-2 rounded-md bg-gray-200 p-6">
         <TextField
+          required
           label="類別"
           variant="standard"
           fullWidth
@@ -231,6 +246,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
       </div>
       <div className="col-span-2 flex gap-2 rounded-md bg-gray-200 p-6">
         <TextField
+          required
           type="number"
           label="價格區間:下限"
           variant="standard"
@@ -243,6 +259,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
           }}
         />
         <TextField
+          required
           type="number"
           label="價格區間:上限"
           variant="standard"
@@ -255,6 +272,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
           }}
         />
         <TextField
+          required
           label="幣別"
           variant="standard"
           fullWidth
@@ -281,17 +299,25 @@ export function ProductEditing({ product }: ProductEditingProps) {
         ></TextField>
       </div>
       <div className="col-span-2 flex gap-2 rounded-md bg-gray-200 p-6">
-        <Select
+        <Select<ShippingMethod[]>
+          required
           label="運送方式"
           fullWidth
           variant="standard"
           value={normalizeShippingMethods(editingProduct.shippingMethods)}
           multiple
+          onChange={(e) =>
+            handleInputChange(
+              'shippingMethods',
+              normalizeShippingMethods(e.target.value as ShippingMethod[]),
+            )
+          }
         >
-          <MenuItem value="Air">空運</MenuItem>
-          <MenuItem value="Sea">海運</MenuItem>
-          <MenuItem value="Road">陸運</MenuItem>
-          <MenuItem value="Express">快遞</MenuItem>
+          {SHIPPING_METHODS.map((method) => (
+            <MenuItem key={method} value={method}>
+              {method}
+            </MenuItem>
+          ))}
         </Select>
       </div>
       <div className="col-span-6 grid grid-cols-2 gap-2 rounded-md bg-gray-200 p-6">

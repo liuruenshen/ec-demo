@@ -1716,10 +1716,13 @@
     "productUUID": "809fc7c4-8692-4a73-9383-0457362794b3",
     "name": "CPU (Processor)",
     "weight": "500 g",
-    "dimension": "10x10x1 cm",
+    "dimension": "10x1x10 cm",
     "supplierName": "ChipMakers Inc.",
     "manufacturingDate": "",
-    "shippingMethods": [],
+    "shippingMethods": [
+      "Air",
+      "Express"
+    ],
     "category": "Computing Center",
     "characteristics": {
       "model": "Intel Xeon Silver 4214",

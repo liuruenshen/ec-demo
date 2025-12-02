@@ -10,11 +10,11 @@ export function getProductCharacteristicValueType(item: unknown) {
 
 export function normalizeShippingMethods(
   item: ShippingMethod | ShippingMethod[],
-): string[] {
+): ShippingMethod[] {
   if (Array.isArray(item)) {
-    return item.map((i) => String(i));
+    return item;
   }
-  return [String(item)];
+  return [item];
 }
 
 export function normalizeProductCharacteristicValue(
