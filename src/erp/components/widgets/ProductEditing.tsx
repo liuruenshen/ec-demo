@@ -143,7 +143,7 @@ export function ProductEditing({ product }: ProductEditingProps) {
         <div className="flex h-full flex-col items-center justify-start gap-4  p-4">
           <h2 className="text-lg tracking-wider">上傳新圖片</h2>
           <TextField
-            required
+            required={images.length === 0}
             type="file"
             id="product-images-list"
             slotProps={{
