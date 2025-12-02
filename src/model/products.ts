@@ -24,16 +24,27 @@ const IMAGES_PATH = path.resolve(
   'data',
 );
 
-const IMAGES_PUBLIC_PATH = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '../../',
-  'public',
-);
+const UUID_REGEX =
+  /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 
 const Products: Product[] = await loadProducts();
 
+export function getImage(uuid: string, ext: string) {
+  return fs.readFileSync(path.resolve(IMAGES_PATH, `img-${uuid}.${ext}`));
+}
+
 export function resolveImgPublicPath(imgPath: string) {
-  return imgPath.replace(IMAGES_PUBLIC_PATH, '');
+  const filename = path.basename(imgPath);
+  const extension = path.extname(imgPath).replace('.', '');
+
+  const matches = UUID_REGEX.exec(filename);
+  if (!matches || extension === '') {
+    throw new Error('Invalid image path');
+  }
+
+  const uuid = matches[0];
+
+  return `/api/resources/${extension}/${uuid}`;
 }
 
 async function loadProducts() {
