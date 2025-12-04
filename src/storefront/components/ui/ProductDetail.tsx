@@ -61,28 +61,30 @@ export function ProductDetail({
           <div
             className={`${imageLength > 1 ? 'flex' : 'hidden'} w-full justify-center gap-10 py-5`}
           >
-            <IconButton
-              disabled={currentImageIndex === 0}
-              color="primary"
-              size="large"
-              onClick={() => {
-                setCurrentImageIndex(Math.max(0, currentImageIndex - 1));
-              }}
-            >
-              <KeyboardDoubleArrowLeftIcon />
-            </IconButton>
-            <IconButton
-              disabled={currentImageIndex === images.length - 1}
-              size="large"
-              color="primary"
-              onClick={() => {
-                setCurrentImageIndex(
-                  Math.min(currentImageIndex + 1, images.length - 1),
-                );
-              }}
-            >
-              <KeyboardDoubleArrowRightIcon />
-            </IconButton>
+            <div className="flex gap-2 rounded-full bg-slate-100 p-0.5">
+              <IconButton
+                disabled={currentImageIndex === 0}
+                color="primary"
+                size="large"
+                onClick={() => {
+                  setCurrentImageIndex(Math.max(0, currentImageIndex - 1));
+                }}
+              >
+                <KeyboardDoubleArrowLeftIcon />
+              </IconButton>
+              <IconButton
+                disabled={currentImageIndex === images.length - 1}
+                size="large"
+                color="primary"
+                onClick={() => {
+                  setCurrentImageIndex(
+                    Math.min(currentImageIndex + 1, images.length - 1),
+                  );
+                }}
+              >
+                <KeyboardDoubleArrowRightIcon />
+              </IconButton>
+            </div>
           </div>
         </Paper>
         {hideProductActions ? null : (
