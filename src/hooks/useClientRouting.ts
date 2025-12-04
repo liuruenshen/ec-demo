@@ -21,7 +21,7 @@ export function useClientRouting(): ClientRouting {
   const routingFunctions = useMemo(() => {
     return [
       {
-        pattern: /^\/storefront\/products\/([^/]+)(\/([^/]+))?$/,
+        pattern: /^\/storefront\/products\/([^/]+)(\/([^/]+))?/,
         routingFactory(match: RegExpMatchArray) {
           return (param) => {
             const filter = param.filter ?? match[1];

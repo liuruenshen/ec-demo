@@ -1,14 +1,12 @@
 'use client';
 
+import { useClientRouting } from '@/hooks/useClientRouting';
 import { SortByField, SortOrder } from '@/model/products';
 import Paper from '@mui/material/Paper';
-import { usePathname } from 'next/navigation';
 import { ProductMenu } from '../components/ui/ProductMenu';
 import { ProductsGrid } from '../components/widgets/ProductGrid';
 import { ProductList } from '../components/widgets/ProductList';
 import { Product } from '../types/product';
-
-const PRODUCT_DETAIL_REGEXP = /\/storefront\/products\/[^/]+\/[^/]+/;
 
 interface ProductDetailLayoutProps {
   children: React.ReactNode;
@@ -34,9 +32,9 @@ export function ProductDetailLayout({
   page,
   category,
 }: ProductDetailLayoutProps) {
-  const path = usePathname();
+  const { routeInfo } = useClientRouting();
 
-  if (PRODUCT_DETAIL_REGEXP.test(path ?? '')) {
+  if (routeInfo.productId) {
     return (
       <div className="@container/pd m-0 h-full w-full p-0 py-2">
         <Paper

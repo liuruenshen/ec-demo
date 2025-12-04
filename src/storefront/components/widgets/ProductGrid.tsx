@@ -13,6 +13,7 @@ interface ProductCardProps {
   dimension: string;
   weight: string;
   productId: string;
+  active?: boolean;
 }
 
 function ProductCard({
@@ -22,6 +23,7 @@ function ProductCard({
   dimension,
   weight,
   productId,
+  active,
 }: ProductCardProps) {
   const { routingFunction } = useClientRouting();
 
@@ -35,8 +37,9 @@ function ProductCard({
 
   return (
     <Paper
+      data-active={!!active}
       onClick={onClickCard}
-      className="flex h-full flex-col items-start gap-2 p-1 hover:cursor-pointer hover:outline-2 hover:outline-amber-200"
+      className="flex h-full flex-col items-start gap-2 p-1 hover:cursor-pointer hover:outline-2 hover:outline-amber-200 [&[data-active=true]]:!bg-orange-100"
     >
       <img
         className="m-auto max-h-75 w-full max-w-75 min-w-40"
@@ -59,6 +62,7 @@ interface ProductsGridProps {
   pageSize: number;
   page: string;
   pager?: boolean;
+  activeProductId?: string;
 }
 
 export function ProductsGrid({
@@ -66,6 +70,7 @@ export function ProductsGrid({
   pageSize,
   page,
   pager = true,
+  activeProductId,
 }: ProductsGridProps) {
   const { routeInfo, routingFunction } = useClientRouting();
 
@@ -81,6 +86,7 @@ export function ProductsGrid({
             dimension={product.dimension}
             weight={product.weight}
             productId={product.productUUID}
+            active={activeProductId === product.productUUID}
           />
         ))}
       </div>

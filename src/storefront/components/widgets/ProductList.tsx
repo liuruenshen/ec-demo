@@ -18,6 +18,7 @@ export function ProductList({
   page,
 }: ProductsListProps) {
   const { routingFunction, routeInfo } = useClientRouting();
+  const activeProductId = routeInfo.productId as string | undefined;
 
   return (
     <div className="relative h-full w-full">
@@ -27,6 +28,7 @@ export function ProductList({
           pageSize={pageSize}
           pager={false}
           page={page}
+          activeProductId={activeProductId}
         />
       </div>
       <div className="absolute right-0 bottom-0 left-0 flex justify-center">
