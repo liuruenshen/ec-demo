@@ -16,7 +16,6 @@ export interface ProductDetailDialogProps {
 export function ProductDetailDialog({
   productDetail,
   hideProductActions = false,
-  hideProductGrid = false,
 }: ProductDetailDialogProps) {
   const router = useRouter();
 
@@ -29,12 +28,9 @@ export function ProductDetailDialog({
       <DialogTitle className="p-4 text-center">產品名細</DialogTitle>
       <DialogContent className="h-full w-full p-4">
         <ProductDetail
-          products={[]}
-          pageSize={0}
           productDetail={productDetail}
-          showProductsGrid={false}
           hideProductActions={hideProductActions}
-          hideProductGrid={hideProductGrid}
+          filter=""
         />
       </DialogContent>
     </Dialog>

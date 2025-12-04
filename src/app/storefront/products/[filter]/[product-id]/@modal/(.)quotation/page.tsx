@@ -4,18 +4,18 @@ import { encodeUrl } from '@/utils/urlEncoder';
 import { redirect } from 'next/navigation';
 
 interface PageQuotationProps {
-  params: Promise<{ 'product-id': string }>;
+  params: Promise<{ 'product-id': string; filter: string }>;
 }
 
 export default async function PageQuotation({ params }: PageQuotationProps) {
-  const productId = (await params)['product-id'];
+  const { 'product-id': productId, filter } = await params;
   const loginToken = await getLoginTokenFromCookie();
 
   if (!loginToken) {
     redirect(
       `/storefront/login?redirect=${encodeUrl([
-        `/storefront/product-detail/${productId}`,
-        `/storefront/product-detail/${productId}/quotation`,
+        `/storefront/products/${filter}/${productId}`,
+        `/storefront/products/${filter}/${productId}/quotation`,
       ])}`,
     );
   }

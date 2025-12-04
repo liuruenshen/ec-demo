@@ -1,8 +1,10 @@
 'use client';
 
 import { logout, updateErpUserInfoAction } from '@/actions/authentication';
+import { useClientRouting } from '@/hooks/useClientRouting';
 import { useDebounce } from '@/storefront/hooks/useDebounce';
 import { Account } from '@/storefront/types/accounts';
+import { decodeSearchParams, encodeSearchParams } from '@/utils/searchParam';
 import SearchIcon from '@mui/icons-material/Search';
 import Button from '@mui/material/Button';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -10,7 +12,6 @@ import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
 import Link from 'next/link';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useActionState, useState, useTransition } from 'react';
 
 interface LinkProps {
@@ -38,28 +39,27 @@ function LinkBlock({ children, to }: LinkProps) {
 }
 
 export function Header({ userId, userName, accounts }: HeaderProps) {
+  const { routingFunction, routeInfo } = useClientRouting();
   const [erpOrganizationUUID, setErpOrganizationUUID] = useState<string>('');
   const [_state, logoutAction] = useActionState(logout, null);
-  const [_sstate, updateErpUserInfo] = useActionState(
+  const [_uState, updateErpUserInfo] = useActionState(
     updateErpUserInfoAction,
     null,
   );
   const [pending, startTransition] = useTransition();
-  const router = useRouter();
-  const path = usePathname() ?? '/';
-  const searchParams = useSearchParams();
+  const searchParams = decodeSearchParams(routeInfo.filter ?? '');
   const searchKeyword = searchParams?.get('keyword') ?? '';
   const debouncedFn = useDebounce<[string]>({
     fn: (kw: string) => {
-      const currentParams = new URLSearchParams(searchParams ?? undefined);
+      const currentParams = decodeSearchParams(routeInfo.filter ?? '');
       currentParams.set('page', '1');
       if (kw.trim() === '') {
         currentParams.delete('keyword');
       } else {
-        currentParams.set('keyword', encodeURIComponent(kw));
+        currentParams.set('keyword', kw);
       }
 
-      router.replace(`${path}?${currentParams.toString()}`);
+      routingFunction({ filter: encodeSearchParams(currentParams) });
     },
     delay: 300,
   });

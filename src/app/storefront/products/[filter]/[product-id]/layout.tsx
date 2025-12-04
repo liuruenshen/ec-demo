@@ -1,4 +1,4 @@
-export default function LayoutProductDetail({
+export default function LayoutFilterProductId({
   children,
   modal,
 }: {

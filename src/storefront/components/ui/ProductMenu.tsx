@@ -1,61 +1,54 @@
 'use client';
 
+import { SortByField, SortOrder } from '@/model/products';
+import { encodeSearchParams } from '@/utils/searchParam';
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Paper from '@mui/material/Paper';
 import Select from '@mui/material/Select';
 import Link from 'next/link';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 interface ProductMenuProps {
   categories: string[];
+  filter: {
+    sortBy: SortByField;
+    sortOrder: SortOrder;
+    keyword: string;
+    page: string;
+    category: string;
+  };
 }
 
-export function ProductMenu({ categories }: ProductMenuProps) {
-  const [sortBy, setSortBy] = useState<
-    'none' | 'name' | 'supplierName' | 'category'
-  >('none');
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
-  const searchParams = useSearchParams();
-  const path = usePathname();
+export function ProductMenu({ categories, filter }: ProductMenuProps) {
+  const [sortBy, setSortBy] = useState<SortByField>(filter.sortBy);
+  const [sortOrder, setSortOrder] = useState<SortOrder>(filter.sortOrder);
   const router = useRouter();
   const searchRef = useRef(() => {});
-  const selectedCategory = decodeURIComponent(
-    searchParams?.get('category') ?? '',
-  );
+  const selectedCategory = filter.category;
 
   function search() {
-    const params = new URLSearchParams(searchParams ?? undefined);
-    if (sortBy === 'none') {
-      params.delete('sort-by');
-    } else {
-      params.set('sort-by', sortBy);
-    }
+    const params = new URLSearchParams(filter);
+    params.set('sortBy', sortBy);
+    params.set('sortOrder', sortOrder);
 
-    if (sortOrder) {
-      params.set('sort-order', sortOrder);
-    } else {
-      params.delete('sort-order');
-    }
-
-    router.replace(`${path}?${params.toString()}`);
+    router.replace(`/storefront/products/${encodeSearchParams(params)}`);
   }
   // eslint-disable-next-line
   searchRef.current = search;
 
   function getCategoryLink(category: string) {
-    let params = new URLSearchParams(searchParams ?? undefined);
+    const params = new URLSearchParams(filter);
     if (
       (selectedCategory && category !== selectedCategory) ||
       !selectedCategory
     ) {
-      params = new URLSearchParams();
-      params.set('category', encodeURIComponent(category));
+      params.set('category', category);
     }
 
-    return `${path}?${params.toString()}`;
+    return `/storefront/products/${encodeSearchParams(params)}`;
   }
 
   useEffect(() => {

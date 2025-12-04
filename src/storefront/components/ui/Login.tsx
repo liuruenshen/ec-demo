@@ -1,18 +1,15 @@
 'use client';
 
 import { authenticateUser } from '@/actions/authentication';
+import { useRedirectToUrl } from '@/storefront/hooks/useRedirectToUrl';
 import { decodeUrl } from '@/utils/urlEncoder';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import Paper from '@mui/material/Paper';
 import TextField from '@mui/material/TextField';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useActionState, useEffect, useRef, useState } from 'react';
-
-async function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 /**
  * Minimal login component (email-only)
@@ -25,26 +22,14 @@ export function Login() {
   const [state, formAction, pending] = useActionState(authenticateUser, null);
   const searchParams = useSearchParams();
   const redirectUrl = searchParams?.get('redirect');
-  const router = useRouter();
   const redirectRef = useRef(() => {});
   const redirectUrls = redirectUrl ? decodeUrl(redirectUrl) : [];
+  const { redirectToUrl } = useRedirectToUrl();
 
-  async function redirectToUrl() {
-    const urls = redirectUrls.length > 0 ? redirectUrls : ['/storefront/home'];
-    let index = 0;
-    for (const url of urls) {
-      if (index === 0) {
-        router.replace(url);
-      } else {
-        router.push(url);
-      }
-
-      index++;
-      await sleep(100);
-    }
-  }
   // eslint-disable-next-line
-  redirectRef.current = redirectToUrl;
+  redirectRef.current = () => {
+    void redirectToUrl(redirectUrls);
+  };
 
   useEffect(() => {
     if (state?.success) {

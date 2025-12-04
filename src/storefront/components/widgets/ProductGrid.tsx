@@ -1,9 +1,10 @@
 'use client';
 
+import { useClientRouting } from '@/hooks/useClientRouting';
 import { Product } from '@/storefront/types/product';
+import { decodeSearchParams, encodeSearchParams } from '@/utils/searchParam';
 import Pagination from '@mui/material/Pagination';
 import Paper from '@mui/material/Paper';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 interface ProductCardProps {
   imgUrl: string;
@@ -22,18 +23,14 @@ function ProductCard({
   weight,
   productId,
 }: ProductCardProps) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
+  const { routingFunction } = useClientRouting();
 
   function onError(event: React.SyntheticEvent<HTMLImageElement, Event>) {
     event.currentTarget.style.visibility = 'hidden';
   }
 
   function onClickCard() {
-    const urlSearchParams = new URLSearchParams(searchParams ?? undefined);
-    router.push(
-      `/storefront/product-detail/${productId}?${urlSearchParams.toString()}`,
-    );
+    routingFunction({ productId });
   }
 
   return (
@@ -60,13 +57,17 @@ function ProductCard({
 interface ProductsGridProps {
   products: Product[];
   pageSize: number;
+  page: string;
+  pager?: boolean;
 }
 
-export function ProductsGrid({ products, pageSize }: ProductsGridProps) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const path = usePathname();
-  const currentPage = Number(searchParams?.get('page') ?? '1');
+export function ProductsGrid({
+  products,
+  pageSize,
+  page,
+  pager = true,
+}: ProductsGridProps) {
+  const { routeInfo, routingFunction } = useClientRouting();
 
   return (
     <div className="flex w-full flex-col items-stretch gap-8">
@@ -83,20 +84,22 @@ export function ProductsGrid({ products, pageSize }: ProductsGridProps) {
           />
         ))}
       </div>
-      <Pagination
-        classes={{ root: 'flex justify-center' }}
-        shape="rounded"
-        size="large"
-        page={currentPage}
-        count={pageSize}
-        onChange={(_, page) => {
-          const urlSearchParams = new URLSearchParams(
-            searchParams ?? undefined,
-          );
-          urlSearchParams.set('page', page.toString());
-          router.push(`${path}?${urlSearchParams.toString()}`);
-        }}
-      />
+      {pager ? (
+        <Pagination
+          classes={{ root: 'flex justify-center' }}
+          shape="rounded"
+          size="large"
+          page={Number(page)}
+          count={pageSize}
+          onChange={(_, page) => {
+            const query = new URLSearchParams(
+              decodeSearchParams(routeInfo.filter ?? ''),
+            );
+            query.set('page', page.toString());
+            routingFunction({ filter: encodeSearchParams(query) });
+          }}
+        />
+      ) : null}
     </div>
   );
 }

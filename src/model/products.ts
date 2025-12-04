@@ -145,12 +145,19 @@ export function sortProducts(
   return sorted;
 }
 
+export const SORT_BY_FIELDS = ['name', 'supplierName', 'category'] as const;
+
+export const SORT_ORDERS = ['asc', 'desc'] as const;
+
+export type SortByField = (typeof SORT_BY_FIELDS)[number];
+export type SortOrder = (typeof SORT_ORDERS)[number];
+
 interface GetProductChunksParams {
   keyword: string;
   category: string;
   chunkNumber: number;
-  sortBy?: 'name' | 'supplierName' | 'category';
-  sortOrder?: 'asc' | 'desc';
+  sortBy?: SortByField;
+  sortOrder?: SortOrder;
 }
 
 export function getProductChunks({
