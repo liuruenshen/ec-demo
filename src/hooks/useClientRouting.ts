@@ -3,11 +3,15 @@ import { useMemo } from 'react';
 
 interface RoutingFunctionMatcher<T extends Record<string, string>> {
   pattern: RegExp;
+  getLink(param: T): string;
   routingFactory(match: RegExpMatchArray): (param: T) => void;
   routeInfo(match: RegExpMatchArray): T;
 }
 
-type RoutingFunction = (param: Record<string, string>) => void;
+type RoutingFunction = (
+  param: Record<string, string>,
+  getLink?: boolean,
+) => void | string;
 
 type ClientRouting = {
   routingFunction: RoutingFunction;
@@ -23,15 +27,30 @@ export function useClientRouting(): ClientRouting {
       {
         pattern: /^\/storefront\/products\/([^/]+)(\/([^/]+))?/,
         routingFactory(match: RegExpMatchArray) {
-          return (param) => {
+          return (param, getLink = false): string | void => {
             const filter = param.filter ?? match[1];
             const productId = param.productId ?? match[3];
             if (filter && productId) {
-              router.push(`/storefront/products/${filter}/${productId}`);
+              const link = `/storefront/products/${filter}/${productId}`;
+              if (getLink) {
+                return link;
+              }
+
+              router.push(link);
             } else if (filter) {
-              router.push(`/storefront/products/${filter}`);
+              const link = `/storefront/products/${filter}`;
+              if (getLink) {
+                return link;
+              }
+
+              router.push(link);
             } else {
-              router.push(`/storefront/products`);
+              const link = '/storefront/products';
+              if (getLink) {
+                return link;
+              }
+
+              router.push(link);
             }
           };
         },

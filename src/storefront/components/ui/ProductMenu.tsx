@@ -1,5 +1,6 @@
 'use client';
 
+import { useClientRouting } from '@/hooks/useClientRouting';
 import { SortByField, SortOrder } from '@/model/products';
 import { encodeSearchParams } from '@/utils/searchParam';
 import FormControl from '@mui/material/FormControl';
@@ -8,7 +9,6 @@ import MenuItem from '@mui/material/MenuItem';
 import Paper from '@mui/material/Paper';
 import Select from '@mui/material/Select';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 interface ProductMenuProps {
@@ -25,16 +25,16 @@ interface ProductMenuProps {
 export function ProductMenu({ categories, filter }: ProductMenuProps) {
   const [sortBy, setSortBy] = useState<SortByField>(filter.sortBy);
   const [sortOrder, setSortOrder] = useState<SortOrder>(filter.sortOrder);
-  const router = useRouter();
   const searchRef = useRef(() => {});
   const selectedCategory = filter.category;
+  const { routingFunction } = useClientRouting();
 
   function search() {
     const params = new URLSearchParams(filter);
     params.set('sortBy', sortBy);
     params.set('sortOrder', sortOrder);
 
-    router.replace(`/storefront/products/${encodeSearchParams(params)}`);
+    routingFunction({ filter: encodeSearchParams(params) });
   }
   // eslint-disable-next-line
   searchRef.current = search;
@@ -46,9 +46,11 @@ export function ProductMenu({ categories, filter }: ProductMenuProps) {
       !selectedCategory
     ) {
       params.set('category', category);
+      params.set('page', '1');
     }
 
-    return `/storefront/products/${encodeSearchParams(params)}`;
+    const link = routingFunction({ filter: encodeSearchParams(params) }, true);
+    return link ?? '';
   }
 
   useEffect(() => {
