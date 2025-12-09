@@ -35,6 +35,12 @@ export function Menu() {
       >
         產品管理
       </Link>
+      <Link
+        href="/erp/message-management"
+        className="cursor-pointer rounded-lg border border-gray-400 px-8 py-2 text-xl tracking-widest group-[[data-second-segment='message-management']]:border-0 group-[[data-second-segment='message-management']]:bg-cornflower-blue hover:bg-gray-200 hover:text-black"
+      >
+        訊息管理
+      </Link>
     </section>
   );
 }

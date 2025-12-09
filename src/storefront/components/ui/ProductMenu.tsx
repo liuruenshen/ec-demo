@@ -3,13 +3,10 @@
 import { useClientRouting } from '@/hooks/useClientRouting';
 import { SortByField, SortOrder } from '@/model/products';
 import { encodeSearchParams } from '@/utils/searchParam';
-import FormControl from '@mui/material/FormControl';
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
 import Paper from '@mui/material/Paper';
-import Select from '@mui/material/Select';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { SortingControl } from './SortingControl';
 
 interface ProductMenuProps {
   categories: string[];
@@ -77,38 +74,19 @@ export function ProductMenu({ categories, filter }: ProductMenuProps) {
           </li>
         ))}
       </ul>
-      <div className="flex w-full items-center justify-items-center gap-3 border-b border-amber-300 px-2 py-5">
-        <FormControl className="w-1/2">
-          <InputLabel id="product-sort-by-label" className="bg-white px-3">
-            選擇排序欄位
-          </InputLabel>
-          <Select
-            labelId="product-sort-by-label"
-            className="text-black"
-            onChange={(e) => setSortBy(e.target.value)}
-            value={sortBy}
-          >
-            <MenuItem value="none">無</MenuItem>
-            <MenuItem value="name">產品名稱</MenuItem>
-            <MenuItem value="supplierName">供應商名稱</MenuItem>
-            <MenuItem value="category">產品類別</MenuItem>
-          </Select>
-        </FormControl>
-        <FormControl className="w-1/2">
-          <InputLabel id="product-sort-order-label" className="bg-white px-3">
-            選擇排序方式
-          </InputLabel>
-          <Select
-            labelId="product-sort-order-label"
-            className="text-black"
-            onChange={(e) => setSortOrder(e.target.value)}
-            value={sortOrder}
-          >
-            <MenuItem value="asc">升冪</MenuItem>
-            <MenuItem value="desc">降冪</MenuItem>
-          </Select>
-        </FormControl>
-      </div>
+      <SortingControl
+        fields={[
+          { name: '無', value: 'none' },
+          { name: '產品名稱', value: 'name' },
+          { name: '供應商名稱', value: 'supplierName' },
+          { name: '產品類別', value: 'category' },
+        ]}
+        selectedField={sortBy}
+        selectedOrder={sortOrder}
+        onFieldChange={(field) => setSortBy(field.value as SortByField)}
+        onOrderChange={(order) => setSortOrder(order)}
+        classes={{ root: 'w-full border-b border-amber-300 px-2 py-5' }}
+      />
       <div className="py-5">
         <Link
           className="rounded-md px-5 py-3 tracking-wider text-blue-600 hover:bg-neutral-100"
