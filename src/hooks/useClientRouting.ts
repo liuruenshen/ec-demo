@@ -61,6 +61,27 @@ export function useClientRouting(): ClientRouting {
           };
         },
       } as RoutingFunctionMatcher<{ filter?: string; productId?: string }>,
+      {
+        pattern: /^\/erp\/message-management(\/([^/]+))?/,
+        routingFactory(match: RegExpMatchArray) {
+          return (param, getLink = false): string | void => {
+            const filter = param.filter ?? match[2];
+            if (filter) {
+              const link = `/erp/message-management/${filter}`;
+              if (getLink) {
+                return link;
+              }
+
+              router.push(link);
+            }
+          };
+        },
+        routeInfo(match: RegExpMatchArray) {
+          return {
+            filter: match[2] || '',
+          };
+        },
+      } as RoutingFunctionMatcher<{ filter?: string }>,
     ];
   }, [router]);
 
